@@ -26,7 +26,6 @@ import java.util.UUID;
 
 @Service
 @AllArgsConstructor
-@Transactional
 public class SubscriberServiceProvider implements SubscriberService{
     private ParticipantDAO participantDAO;
     private SubscriberDAO subscriberDAO;
@@ -35,6 +34,7 @@ public class SubscriberServiceProvider implements SubscriberService{
     private TransactionRequestToJoinDAO transactionRequestToJoinDAO;
     private Environment env;
     @Override
+    @Transactional
     public Participants saveParticipant(Participants participant) {
         Participants parcipantByObjectIdOrEmail = getParcipantByObjectIdOrEmail(participant.getObjectId());
         if (parcipantByObjectIdOrEmail!=null)
@@ -43,6 +43,7 @@ public class SubscriberServiceProvider implements SubscriberService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public boolean verifyParticipantInAssoEase(Participants participant) {
         try {
             String clientSecret = env.getProperty("application.CLIENT-SECRET");
@@ -57,11 +58,13 @@ public class SubscriberServiceProvider implements SubscriberService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Participants getParcipantByObjectIdOrEmail(String identification) {
         return participantDAO.findByEmailOrObjectId(identification,identification);
     }
 
     @Override
+    @Transactional
     public Subscribers save(Subscribers subscriber) throws AppException {
         Subscribers subscriberObjectByParticipantAndTontine = getObjectByParticipantAndTontine(subscriber.getUser(), subscriber.getTontine());
         if (subscriberObjectByParticipantAndTontine!=null)
@@ -72,15 +75,18 @@ public class SubscriberServiceProvider implements SubscriberService{
 
 
     @Override
+    @Transactional(readOnly = true)
     public SubscriberResponseDTO getById(String subscriberNiu, Tontines tontine) {
         return subscriberDAO.selectById(tontine,subscriberNiu);
     }
     @Override
+    @Transactional(readOnly = true)
     public Subscribers getObjectById(String subscriberNiu, Tontines tontine) {
         return subscriberDAO.findBySubscriberNiuAndTontine(subscriberNiu, tontine);
     }
 
     @Override
+    @Transactional
     public Subscribers validatedInviteToJoinTontine(Tontines tontine, RequestToJoins request, Participants participant) throws AppException {
         Subscribers subscriber = new Subscribers();
         subscriber.setTontine(tontine);
@@ -102,15 +108,17 @@ public class SubscriberServiceProvider implements SubscriberService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Subscribers> getByTontineAnIdList(Tontines tontine, List<String> idList) {
         return subscriberDAO.findByTontineAndSubscriberNiuIn(tontine,idList);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public int getSizeByTontine(Tontines tontine, SubscriberStateType state) {
         return subscriberDAO.selectSizeByTontine(tontine,state);
     }
-
+    @Transactional(readOnly = true)
     public Subscribers getObjectByParticipantAndTontine(Participants participant, Tontines tontine){
         return subscriberDAO.findByUserAndTontine(participant, tontine);
     }

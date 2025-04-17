@@ -21,7 +21,6 @@ import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
-@Transactional
 public class TontineServiceProvider implements TontineService{
     private TontineDAO tontineDAO;
     private SubscriberDAO subscriberDAO;
@@ -38,27 +37,32 @@ public class TontineServiceProvider implements TontineService{
     private OfficePropositionValidationsDAO officePropositionValidationsDAO;
     private MemberServiceFeignClient memberServiceFeignClient;
     @Override
+    @Transactional
     public Tontines save(Tontines tontines) {
         tontines.setTontineId(UUID.randomUUID().toString());
         return tontineDAO.save(tontines);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Tontines getById(String id, String identificationBelong, BelongsTo belongsTo) {
         return tontineDAO.findByBelongsToAndIdentificationBelongAndTontineId(belongsTo,identificationBelong,id).orElseThrow();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Tontines getByIdWithoutBelong(String id, String identificationBelong) {
         return tontineDAO.findByIdentificationBelongAndTontineId(identificationBelong,id).orElseThrow();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Tontines getByIdAndState(String id, String identificationBelong, BelongsTo belongsTo, TontineState state) {
         return tontineDAO.findByBelongsToAndIdentificationBelongAndTontineIdAndState(belongsTo,identificationBelong,id,state);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<TontineDAOResponseDTO> getAll(String identificationBelong, BelongsTo belongsTo) {
         List<Object[]> results = tontineDAO.selectAllTontineWithCycles(belongsTo, identificationBelong);
         Map<Tontines, List<Cycles>> tontineCyclesMap = results.stream()
@@ -101,6 +105,7 @@ public class TontineServiceProvider implements TontineService{
                .collect(Collectors.toList());
     }
     @Override
+    @Transactional
     public RequestToJoins inviteToJoin(RequestToJoins request) throws AppException {
         RequestToJoins requestToJoins = getRequestToJoins(request.getTontine(), request.getParticipant());
         if (requestToJoins!=null){
@@ -111,6 +116,7 @@ public class TontineServiceProvider implements TontineService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<RequestToJoinResponseDTO> allInviteAdresseToMe(String nextUser) {
         List<Object[]> objects = requestToJoinDAO.selectRequestAdressedToMeById(nextUser);
         List<RequestToJoinResponseDTO> requestToJoinResponseDTOList = new ArrayList<>();
@@ -121,6 +127,7 @@ public class TontineServiceProvider implements TontineService{
     }
 
     @Override
+    @Transactional
     public TransactionRequestToJoin validatedOrRejectRequestToJoin(RequestToJoins request, List<String> nextUser,String objectIdWhoValidated, ActionRequest actionRequest) {
         if(request.getType().equals(RequestJoinType.SUBSCRIBTION)){
             if (nextUser==null){
@@ -140,42 +147,50 @@ public class TontineServiceProvider implements TontineService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public RequestToJoins getRequestToJoinById(Long id, Participants participant) {
         return requestToJoinDAO.findByRequestJoinIdAndParticipant(id,participant);
     }
-
+    @Transactional(readOnly = true)
     protected boolean verifyIfInviteExist(Tontines tontine, Participants participant,boolean isValidated,boolean isClosed){
         return requestToJoinDAO.countByTontineAndParticipantAndValidatedAndClosed(tontine,participant,isValidated,isClosed)>0;
     }
+    @Transactional(readOnly = true)
     protected RequestToJoins getRequestToJoins(Tontines tontine,Participants participant){
         return requestToJoinDAO.findByTontineAndParticipant(tontine,participant);
     }
     @Override
+    @Transactional(readOnly = true)
     public List<SubscriberResponseDTO> getAllSubscriber(Tontines tontine) {
         return subscriberDAO.selectAll(tontine);
     }
 
     @Override
+    @Transactional
     public List<Offices> saveAllWorkstation(List<Offices> officesList) {
         return officesDAO.saveAll(officesList);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Offices> getAllWorkstation(Tontines tontine,boolean isComeFromSystem) {
         return officesDAO.findByTontineAndActiveAndComeFromSystem(tontine,true,isComeFromSystem);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Offices getWorkstationById(Long id, Tontines tontine) {
         return officesDAO.findByOfficeIdAndTontineAndActiveAndComeFromSystem(id,tontine,true,false).orElseThrow();
     }
 
     @Override
+    @Transactional
     public Offices updateWorkstation(Offices office) {
         return officesDAO.save(office);
     }
 
     @Override
+    @Transactional
     public OfficePropositions savePropositionOffice(Map<String,Subscribers> subscribersMap, Map<Long,Offices> officesMap, List<PropositionForOfficeRequestDTO> propositionForOfficeRequestDTOList,Tontines tontine,String objectIdToRunRecord) throws AppException {
         try{
             if (getPropositionOffice(tontine)!=null)
@@ -212,16 +227,19 @@ public class TontineServiceProvider implements TontineService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public OfficePropositions getPropositionOffice(Tontines tontine) {
         return officesPropositionsDAO.findByTontineAndActive(tontine,true);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public OfficePropositions getPropositionOfficeById(Tontines tontine, Long id) {
         return officesPropositionsDAO.findByTontineAndPropositionIdAndActive(tontine,id,true).orElse(null);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public OfficesPropositionsResponseDTO getPrositionOffice(Tontines tontine) {
         OfficePropositions propositionOffice = getPropositionOffice(tontine);
         if (propositionOffice!=null){
@@ -244,11 +262,13 @@ public class TontineServiceProvider implements TontineService{
     }
 
     @Override
+    @Transactional
     public OfficePropositions updatePropositionOffice(OfficePropositions officeProposition) {
         return officesPropositionsDAO.save(officeProposition);
     }
 
     @Override
+    @Transactional
     public OfficePropositions validationAndRejectPropositionOffice(Subscribers validatedBy,OfficePropositions officeProposition, Map<Long, PropositionOfficeTempDTO> officesChoicesMap,List<OfficeValidationDTO> officeValidationDTOList) throws AppException {
        try{
            List<OfficePropositionValidations> officePropositionValidationsList = new ArrayList<>();
@@ -273,6 +293,7 @@ public class TontineServiceProvider implements TontineService{
            throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
        }
     }
+    @Transactional(readOnly = true)
     protected Map<Long,Boolean> getAllSubscriberValidationOfficeProposition(Subscribers subscriber,OfficePropositions officePropositions){
         List<OfficePropositionValidations> validations = officePropositionValidationsDAO.findBySubscriberAndOfficeProposition(subscriber, officePropositions);
         Map<Long,Boolean> validationMap = new HashMap<>();
@@ -283,6 +304,7 @@ public class TontineServiceProvider implements TontineService{
     }
 
     @Override
+    @Transactional
     public void verifyValidationOfficeAndApply(Tontines tontine,List<Offices> officeList,int subscriberSize,Map<Long,PropositionOfficeTempDTO> officesChoicesMap) throws AppException {
         try{
             List<Object[]> results = officePropositionValidationsDAO.countValidationsByOffices(officeList);
@@ -323,6 +345,7 @@ public class TontineServiceProvider implements TontineService{
             throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
+    @Transactional
     protected List<OfficeMembers> saveOfficeMember(List<OfficeMembers> officeMembersList,ExercisePeriod exercisePeriod){
         List<OfficeMemberResponseDTO> allOfficeMember = getAllOfficeMember(exercisePeriod);
         List<OfficeMembers> finalOfficeMemberToSavedList = new ArrayList<>();
@@ -344,36 +367,42 @@ public class TontineServiceProvider implements TontineService{
     public void addSubscriberToOffice(Subscribers subscriber, Offices office) {
 
     }
-
+    @Transactional(readOnly = true)
     protected int getValidationOfficeSize(Offices office,boolean isValidated){
         return officePropositionValidationsDAO.countByOfficeAndValidated(office,isValidated);
     }
+    @Transactional
     protected List<OfficeMembers> saveOfficeMembers(List<OfficeMembers> officeMembersList){
         return officeMemberDAO.saveAll(officeMembersList);
     }
 
     @Override
+    @Transactional
     public Cycles saveCycle(Cycles cycle) {
         cycle.setState(TontineState.SUSPENDED);
         return cyclesDAO.save(cycle);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Cycles getActiveCycle(Tontines tontines) {
         return cyclesDAO.findByTontineAndState(tontines,TontineState.IN_PROGRESS);
     }
 
     @Override
+    @Transactional
     public Cycles updateCycle(Cycles cycle) {
         return cyclesDAO.save(cycle);
     }
 
     @Override
+    @Transactional
     public Cycles getCycleById(Tontines tontine, Long id) {
         return cyclesDAO.findByTontineAndCycleId(tontine,id);
     }
 
     @Override
+    @Transactional
     public ExercisePeriod saveExercisePeriod(ExercisePeriod exercisePeriod) {
         ExercisePeriod activeExercisePeriod = getActiveExercisePeriod(exercisePeriod.getTontine());
         if (activeExercisePeriod!=null)
@@ -383,35 +412,42 @@ public class TontineServiceProvider implements TontineService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public ExercisePeriod getActiveExercisePeriod(Tontines tontine) {
         return exercisePeriodDAO.findByTontineAndEndDateIsNull(tontine);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public ExercisePeriod getPeriodById(String periodId, Tontines tontine) {
         return exercisePeriodDAO.findByExercisePeriodNiuAndTontine(periodId,tontine);
     }
     @Override
+    @Transactional(readOnly = true)
     public List<Offices> getOfficeByTontineAndIdList(Tontines tontine, List<Long> idList) {
         return officesDAO.findByTontineAndComeFromSystemAndOfficeIdIn(tontine,false, idList);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<OfficeMemberResponseDTO> getAllOfficeMember(ExercisePeriod exercisePeriod) {
         return officeMemberDAO.selectAll(exercisePeriod);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public TypesOfTontines getTypeOfTontineById(Long id) {
         return typesOfTontineDAO.findById(id).orElseThrow();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<TypesOfTontines> getAllTypeOfTontine() {
         return typesOfTontineDAO.findAll();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public OperatingModes getOperatingModeById(Long id) {
         return operatingModeDAO.findById(id).orElseThrow();
     }
@@ -422,6 +458,7 @@ public class TontineServiceProvider implements TontineService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public boolean verifyMemberExistInAssoEase(String memberNiu) {
         try {
             ResponseEntity<ResponseMessage<PersonResponseDTO>> memberEntity = memberServiceFeignClient.getMember(memberNiu);

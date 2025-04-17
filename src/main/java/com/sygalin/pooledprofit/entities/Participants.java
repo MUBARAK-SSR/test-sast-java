@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @AllArgsConstructor @NoArgsConstructor
 @Data
-@Table(name = "participants",schema = "PUBLIC")
+@Table(name = "user_participants",schema = "PUBLIC")
 public class Participants {
     @Id
     @Column(name = "object_id")

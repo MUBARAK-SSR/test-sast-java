@@ -21,9 +21,10 @@ public class AuctionConfigs {
     @Column(name = "initial_price")
     private BigDecimal initialPrice;
     @Column(name = "endoser_required")
-    private boolean EndoserRequired;
+    private boolean endoserRequired;
     @Column(name = "can_president_endose")
     private boolean canPresidentEndose;
+    @Column(name = "type")
     @Enumerated(EnumType.STRING)
     private AuctionConfigType auctionConfigType;
     @Column(name = "active")

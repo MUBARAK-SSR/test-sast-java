@@ -11,4 +11,5 @@ public interface FinancialAccountConfigMobileAccountDAO extends JpaRepository<Fi
     FinancialAccountConfigMobileAccounts findByTontineAndFinancialAccountConfigMobileAccountId(Tontines tontine, String id);
     List<FinancialAccountConfigMobileAccounts> findByTontineAndActiveTrue(Tontines tontine);
     List<FinancialAccountConfigMobileAccounts> findByTontineAndActiveFalse(Tontines tontine);
+    boolean existsByMobileNumber(String mobileNumber);
 }

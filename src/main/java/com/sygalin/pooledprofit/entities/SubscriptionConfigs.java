@@ -13,12 +13,12 @@ import java.time.LocalDateTime;
 @Data
 @Table(name = "subscription_configs", schema = "PUBLIC")
 public class SubscriptionConfigs {
-    @Id @GeneratedValue(strategy = GenerationType.AUTO)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "subscription_config_id")
     private Long subscriptionConfigId;
     @Column(name = "observation_time")
     private int observationTime;
-    @Column(name = "subscription_type")
+    @Column(name = "type")
     @Enumerated(EnumType.ORDINAL)
     private SubscriptionConfigType subscriptionConfigType;
     @Column(name = "acceptation_note")

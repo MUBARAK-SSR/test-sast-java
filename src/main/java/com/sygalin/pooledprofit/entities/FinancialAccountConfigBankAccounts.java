@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Data
 @Table(name = "financial_account_config_bank_accounts", schema = "PUBLIC")
 public class FinancialAccountConfigBankAccounts {
-    @Id @GeneratedValue(strategy = GenerationType.AUTO)
+    @Id
     @Column(name = "financial_account_config_bank_account_id")
     private String financialAccountConfigBankAccountId;
     @Column(name = "bank_number")
@@ -21,7 +21,7 @@ public class FinancialAccountConfigBankAccounts {
     @JoinColumn(name = "operator_id")
     private Operators operator;
     @Column(name = "active")
-    private boolean active = true;
+    private boolean active;
     @ManyToOne
     @JoinColumn(name = "tontine_id")
     private Tontines tontine;

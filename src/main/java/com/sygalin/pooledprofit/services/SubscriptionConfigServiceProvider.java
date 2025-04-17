@@ -103,12 +103,8 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     @Override
     public SubscriptionCriteriaConfigs saveSubscriptionCriteria(SubscriptionCriteriaConfigs subscriptionCriteria) throws AppException {
         try {
-            if (activeSubscriptionCriteriaConfigExists()) {
-                throw new IllegalStateException("A configuration already exist");
-            }else{
-                subscriptionCriteria.setCreateAt(LocalDateTime.now());
-                return subscriptionCriteriaDao.save(subscriptionCriteria);
-            }
+            subscriptionCriteria.setCreateAt(LocalDateTime.now());
+            return subscriptionCriteriaDao.save(subscriptionCriteria);
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
         }

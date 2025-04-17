@@ -18,7 +18,7 @@ public class ContributionConfigs {
     @Column(name = "contribution_config_id")
     private Long contributionConfigId;
     @Column(name = "max_part_number")
-    private String maxPartNumber;
+    private int maxPartNumber;
     @Column(name = "amount_per_share")
     private BigDecimal amountPerShare;
     @Column(name = "min_value_per_fraction")

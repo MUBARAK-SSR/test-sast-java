@@ -13,7 +13,6 @@ import java.time.LocalDateTime;
 @Table(name = "financial_account_config_mobile_accounts")
 public class FinancialAccountConfigMobileAccounts {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "financial_account_config_mobile_account_id")
     private String financialAccountConfigMobileAccountId;
     @Column(name = "mobile_number")
@@ -25,7 +24,7 @@ public class FinancialAccountConfigMobileAccounts {
     @JoinColumn(name = "tontine_id")
     private Tontines tontine;
     @Column(name = "active")
-    private boolean active = true;
+    private boolean active;
     @Column(name = "create_at")
     private LocalDateTime createAt;
     @Column(name = "update_at")

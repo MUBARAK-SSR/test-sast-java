@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "operators", schema = "PUBLIC")
 public class Operators {
-    @Id @GeneratedValue
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "operator_id")
     private Long operatorId;
     @Column(name = "name")

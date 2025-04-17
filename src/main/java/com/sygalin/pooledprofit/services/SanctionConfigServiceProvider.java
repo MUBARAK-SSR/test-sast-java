@@ -4,17 +4,16 @@ import com.sygalin.pooledprofit.configurations.AppException;
 import com.sygalin.pooledprofit.dao.SanctionConfigDAO;
 import com.sygalin.pooledprofit.entities.Cycles;
 import com.sygalin.pooledprofit.entities.SanctionConfigs;
-import com.sygalin.pooledprofit.entities.Tontines;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 @AllArgsConstructor
+@Transactional
 public class SanctionConfigServiceProvider implements SanctionConfigService{
     private SanctionConfigDAO sanctionConfigDao;
 
@@ -52,6 +51,8 @@ public class SanctionConfigServiceProvider implements SanctionConfigService{
                 existingConfig.setActive(false);
                 existingConfig.setUpdateAt(LocalDateTime.now());
                 sanctionConfigDao.save(existingConfig);
+
+                sanctionConfigs.setCreateAt(LocalDateTime.now());
                 return sanctionConfigDao.save(sanctionConfigs);
             } else {
                 throw new IllegalStateException("Configuration not found");

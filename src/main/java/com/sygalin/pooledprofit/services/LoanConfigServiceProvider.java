@@ -2,20 +2,18 @@ package com.sygalin.pooledprofit.services;
 
 import com.sygalin.pooledprofit.configurations.AppException;
 import com.sygalin.pooledprofit.dao.LoanConfigDAO;
-
 import com.sygalin.pooledprofit.entities.Cycles;
 import com.sygalin.pooledprofit.entities.LoanConfigs;
-import com.sygalin.pooledprofit.entities.Tontines;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 @AllArgsConstructor
+@Transactional
 public class LoanConfigServiceProvider implements LoanConfigService{
     private LoanConfigDAO loanConfigDao;
 
@@ -52,6 +50,8 @@ public class LoanConfigServiceProvider implements LoanConfigService{
                 existingConfig.setActive(false);
                 existingConfig.setUpdateAt(LocalDateTime.now());
                 loanConfigDao.save(existingConfig);
+
+                loanConfigs.setCreateAt(LocalDateTime.now());
                 return loanConfigDao.save(loanConfigs);
 
             } else {

@@ -14,7 +14,7 @@ public interface FinancialAccountConfigService {
     List<FinancialAccountConfigBankAccounts> getAllFinancialBankAccountEnabled(Tontines tontine);
     FinancialAccountConfigBankAccounts getFinancialBankAccountById(Tontines tontine, String id);
     FinancialAccountConfigBankAccounts getFinancialBankAccountByNumberAccount(Tontines tontine, String numberAccount);
-    FinancialAccountConfigBankAccounts saveFinancialBankAccount(FinancialAccountConfigBankAccounts financialAccountConfigBankAccounts);
+    FinancialAccountConfigBankAccounts saveFinancialBankAccount(FinancialAccountConfigBankAccounts financialAccountConfigBankAccounts) throws AppException;
     FinancialAccountConfigBankAccounts updateFinancialBankAccount(String id, FinancialAccountConfigBankAccounts financialAccountConfigBankAccounts) throws AppException;
     FinancialAccountConfigBankAccounts deleteFinancialBankAccount(Tontines tontine, String id) throws AppException;
 

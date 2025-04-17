@@ -12,6 +12,5 @@ public class OperatorDTO {
     private Long operatorId;
     @NotNull(message = "This field must not be null")
     private String name;
-    @NotNull(message = "This field must not be null")
     private String url;
 }

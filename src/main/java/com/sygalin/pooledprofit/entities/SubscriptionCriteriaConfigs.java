@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Data
 @Table(name = "subscription_criteria_configs",schema = "PUBLIC")
 public class SubscriptionCriteriaConfigs {
-    @Id @GeneratedValue(strategy = GenerationType.AUTO)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "subscription_criteria_id")
     private Long subscriptionCriteriaId;
     @Column(name = "label")

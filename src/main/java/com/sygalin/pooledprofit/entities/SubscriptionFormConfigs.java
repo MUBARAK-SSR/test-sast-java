@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Data
 @Table(name = "subscription_form_configs",schema = "PUBLIC")
 public class SubscriptionFormConfigs {
-    @Id @GeneratedValue(strategy = GenerationType.AUTO)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "form_id")
     private Long formId;
     @Column(name = "field")

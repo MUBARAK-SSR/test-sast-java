@@ -4,15 +4,16 @@ import com.sygalin.pooledprofit.configurations.AppException;
 import com.sygalin.pooledprofit.dao.AuctionConfigDAO;
 import com.sygalin.pooledprofit.entities.AuctionConfigs;
 import com.sygalin.pooledprofit.entities.Cycles;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.List;
+
 @Service
 @AllArgsConstructor
+@Transactional
 public class AuctionConfigServiceProvider implements AuctionConfigService{
     private AuctionConfigDAO auctionConfigDao;
 
@@ -51,6 +52,8 @@ public class AuctionConfigServiceProvider implements AuctionConfigService{
                 existingConfig.setActive(false);
                 existingConfig.setUpdateAt(LocalDateTime.now());
                 auctionConfigDao.save(existingConfig);
+
+                auctionConfigs.setCreateAt(LocalDateTime.now());
                 return auctionConfigDao.save(auctionConfigs);
             }else{
                 throw new IllegalStateException("The update is a failure.");

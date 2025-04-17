@@ -5,17 +5,17 @@ import com.sygalin.pooledprofit.dao.FinancialAccountConfigBankAccountDAO;
 import com.sygalin.pooledprofit.dao.FinancialAccountConfigMobileAccountDAO;
 import com.sygalin.pooledprofit.dao.OperatorDAO;
 import com.sygalin.pooledprofit.entities.*;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
 @Service
 @AllArgsConstructor
+@Transactional
 public class FinancialAccountConfigServiceProvider implements FinancialAccountConfigService{
     private FinancialAccountConfigBankAccountDAO financialAccountConfigBankAccountDao;
     private FinancialAccountConfigMobileAccountDAO financialAccountConfigMobileAccountDao;
@@ -42,21 +42,30 @@ public class FinancialAccountConfigServiceProvider implements FinancialAccountCo
     }
 
     @Override
-    public FinancialAccountConfigBankAccounts saveFinancialBankAccount(FinancialAccountConfigBankAccounts financialAccountConfigBankAccounts) {
-        financialAccountConfigBankAccounts.setFinancialAccountConfigBankAccountId(UUID.randomUUID().toString());
-        financialAccountConfigBankAccounts.setCreateAt(LocalDateTime.now());
-        return financialAccountConfigBankAccountDao.save(financialAccountConfigBankAccounts);
+    public FinancialAccountConfigBankAccounts saveFinancialBankAccount(FinancialAccountConfigBankAccounts financialAccountConfigBankAccount) throws AppException {
+        try {
+            if (financialAccountConfigBankAccountDao.existsByBankNumber(financialAccountConfigBankAccount.getBankNumber())) {
+                throw  new IllegalAccessException("The account bank exist");
+            }else{
+                financialAccountConfigBankAccount.setFinancialAccountConfigBankAccountId(UUID.randomUUID().toString());
+                financialAccountConfigBankAccount.setCreateAt(LocalDateTime.now());
+                return financialAccountConfigBankAccountDao.save(financialAccountConfigBankAccount);
+            }
+        } catch (Exception e) {
+            throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
+        }
     }
 
     @Override
-    public FinancialAccountConfigBankAccounts updateFinancialBankAccount(String id, FinancialAccountConfigBankAccounts financialAccountConfigBankAccounts) throws AppException {
+    public FinancialAccountConfigBankAccounts updateFinancialBankAccount(String id, FinancialAccountConfigBankAccounts financialAccountConfigBankAccount) throws AppException {
         try {
-            FinancialAccountConfigBankAccounts existingConfig = existingBankAccountConfig(financialAccountConfigBankAccounts.getTontine(),id);
+            FinancialAccountConfigBankAccounts existingConfig = existingBankAccountConfig(financialAccountConfigBankAccount.getTontine(),id);
             if (existingConfig!=null) {
-                existingConfig.setActive(false);
+                existingConfig.setOperator(financialAccountConfigBankAccount.getOperator());
+                existingConfig.setBankNumber(financialAccountConfigBankAccount.getBankNumber());
                 existingConfig.setUpdateAt(LocalDateTime.now());
-                financialAccountConfigBankAccountDao.save(existingConfig);
-                return financialAccountConfigBankAccountDao.save(financialAccountConfigBankAccounts);
+
+                return financialAccountConfigBankAccountDao.save(existingConfig);
             } else {
                 throw  new IllegalAccessException("The update is impossible");
             }
@@ -102,22 +111,30 @@ public class FinancialAccountConfigServiceProvider implements FinancialAccountCo
     }
 
     @Override
-    public FinancialAccountConfigMobileAccounts saveFinancialMobileAccount(FinancialAccountConfigMobileAccounts financialAccountConfigMobileAccounts) {
-        financialAccountConfigMobileAccounts.setFinancialAccountConfigMobileAccountId(UUID.randomUUID().toString());
-        financialAccountConfigMobileAccounts.setCreateAt(LocalDateTime.now());
-        return financialAccountConfigMobileAccountDao.save(financialAccountConfigMobileAccounts);
+    public FinancialAccountConfigMobileAccounts saveFinancialMobileAccount(FinancialAccountConfigMobileAccounts financialAccountConfigMobileAccount) throws AppException {
+        try {
+            if (financialAccountConfigMobileAccountDao.existsByMobileNumber(financialAccountConfigMobileAccount.getMobileNumber())) {
+                throw  new IllegalAccessException("The account mobile exist");
+            }else{
+                financialAccountConfigMobileAccount.setFinancialAccountConfigMobileAccountId(UUID.randomUUID().toString());
+                financialAccountConfigMobileAccount.setCreateAt(LocalDateTime.now());
+                return financialAccountConfigMobileAccountDao.save(financialAccountConfigMobileAccount);
+            }
+        } catch (Exception e) {
+            throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
+        }
     }
 
     @Override
-    public FinancialAccountConfigMobileAccounts updateFinancialMobileAccount(String id, FinancialAccountConfigMobileAccounts financialAccountConfigMobileAccounts) throws AppException{
+    public FinancialAccountConfigMobileAccounts updateFinancialMobileAccount(String id, FinancialAccountConfigMobileAccounts financialAccountConfigMobileAccount) throws AppException{
         try {
-            FinancialAccountConfigMobileAccounts existingConfig = existingMobileAccountConfig(financialAccountConfigMobileAccounts.getTontine(),id);
+            FinancialAccountConfigMobileAccounts existingConfig = existingMobileAccountConfig(financialAccountConfigMobileAccount.getTontine(),id);
             if (existingConfig!=null) {
-                existingConfig.setActive(false);
+                existingConfig.setOperator(financialAccountConfigMobileAccount.getOperator());
+                existingConfig.setMobileNumber(financialAccountConfigMobileAccount.getMobileNumber());
                 existingConfig.setUpdateAt(LocalDateTime.now());
-                financialAccountConfigMobileAccountDao.save(existingConfig);
-                return financialAccountConfigMobileAccountDao.save(financialAccountConfigMobileAccounts);
 
+                return financialAccountConfigMobileAccountDao.save(existingConfig);
             } else {
                 throw new IllegalAccessException("The update is impossible");
             }
@@ -155,6 +172,7 @@ public class FinancialAccountConfigServiceProvider implements FinancialAccountCo
 
     @Override
     public Operators saveOperator(Operators operator) throws AppException {
+        operator.setCreateAt(LocalDateTime.now());
         return operatorDAO.save(operator);
     }
 

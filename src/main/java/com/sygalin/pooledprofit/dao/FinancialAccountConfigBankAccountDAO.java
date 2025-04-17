@@ -11,4 +11,4 @@ public interface FinancialAccountConfigBankAccountDAO extends JpaRepository<Fina
     FinancialAccountConfigBankAccounts findByTontineAndFinancialAccountConfigBankAccountId(Tontines tontine, String id);
     List<FinancialAccountConfigBankAccounts> findByTontineAndActiveTrue(Tontines tontine);
     List<FinancialAccountConfigBankAccounts> findByTontineAndActiveFalse(Tontines tontine);
-}
+    boolean existsByBankNumber(String bankNumber);}

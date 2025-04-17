@@ -120,7 +120,7 @@ public class DataSourceConfig {
     public EntityManagerFactory entityManagerFactory(@Qualifier("dataSource") DataSource dataSource) {
         LocalContainerEntityManagerFactoryBean em = new LocalContainerEntityManagerFactoryBean();
         em.setDataSource(dataSource);
-        em.setPackagesToScan("com.sygalin.membership.entities");
+        em.setPackagesToScan("com.sygalin.pooledprofit.entities");
         em.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
         //em.setJpaPropertyMap(additionalProperties());
         em.afterPropertiesSet();

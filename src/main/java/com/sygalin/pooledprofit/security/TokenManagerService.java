@@ -7,10 +7,7 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.TokenExpiredException;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.sygalin.pooledprofit.configurations.AppException;
-import com.sygalin.pooledprofit.configurations.Constants;
-import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 
 import java.util.ArrayList;
@@ -18,29 +15,37 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 public class TokenManagerService implements TokenManager{
-    @Value("${application.JWT-KEY}")
-    private String jwtKey;
     @Value("${application.name}")
     private String appName;
+    private String _jwtKey;
     final String signMethod;
-    final String duration;
+    private String duration;
     private String forUser;
 
-    public TokenManagerService(String signMethod, String duration, String forUser) {
+    public TokenManagerService(String signMethod, String duration, String forUser,String key) {
         this.signMethod = signMethod;
         this.duration = duration;
         this.forUser = forUser;
+        this._jwtKey = key;
+    }
+
+    @Override
+    public void setDuration(String duration) {
+        this.duration = duration;
     }
 
     @Override
     public String generateToken(Map<String,String> claims)  {
+        String jwtKey = System.getProperty("JWT-KEY");
+        assert jwtKey!=null;
+        _jwtKey = jwtKey;
         String[] durationArray = duration.split("|");
         int durationTIme;
         if (durationArray.length==3){
             try{
                 durationTIme = Integer.parseInt(durationArray[0]);
             }catch (NumberFormatException e){
-               durationTIme = 0;
+                durationTIme = 0;
             }
             durationTIme = switch (durationArray[2]) {
                 case "M" ->durationTIme*60*1000;
@@ -48,27 +53,31 @@ public class TokenManagerService implements TokenManager{
                 case "D" ->durationTIme*24*60*60*1000;
                 default -> 0;
             };
-        Algorithm algorithm = switch (signMethod){
-           case "HMAC"->Algorithm.HMAC256(jwtKey);
-            default -> throw new IllegalStateException("Unexpected value: " + signMethod);
-        };
+            Algorithm algorithm = switch (signMethod){
+                case "HMAC"->Algorithm.HMAC256(_jwtKey);
+                default -> throw new IllegalStateException("Unexpected value: " + signMethod);
+            };
             JWTCreator.Builder tokenBuilder = JWT
                     .create()
                     .withExpiresAt(new Date(System.currentTimeMillis()+durationTIme))
                     .withIssuer(appName)
                     .withSubject("ACCESS");
             claims.forEach((k,v)->{
-                    tokenBuilder.withClaim(k,v);
+                tokenBuilder.withClaim(k,v);
             });
             return tokenBuilder.sign(algorithm);
         }
         return null;
     }
 
+
     @Override
     public boolean isCorrectToken(String token) {
+        String jwtKey = System.getProperty("JWT-KEY");
+        assert jwtKey!=null;
+        _jwtKey = jwtKey;
         Algorithm algorithm = switch (signMethod){
-            case "HMAC"->Algorithm.HMAC256(jwtKey);
+            case "HMAC"->Algorithm.HMAC256(_jwtKey);
             default -> throw new IllegalStateException("Unexpected value: " + signMethod);
         };
         JWTVerifier jwtVerifier = JWT.require(algorithm).build();
@@ -82,9 +91,12 @@ public class TokenManagerService implements TokenManager{
 
     @Override
     public Map<String, String> getClaims(ArrayList<String> claimsKeys,String token) throws Exception {
+        String jwtKey = System.getProperty("JWT-KEY");
+        assert jwtKey!=null;
+        _jwtKey = jwtKey;
         Map<String,String> claims = new HashMap<>();
         Algorithm algorithm = switch (signMethod){
-            case "HMAC"->Algorithm.HMAC256(jwtKey);
+            case "HMAC"->Algorithm.HMAC256(_jwtKey);
             default -> throw new AppException("Unexpected value: " + signMethod, HttpStatus.FORBIDDEN.value());
         };
         try{
@@ -102,7 +114,6 @@ public class TokenManagerService implements TokenManager{
         }
         //return null;
     }
-
     @Override
     public void setForUser(String forUser) {
         this.forUser = forUser;

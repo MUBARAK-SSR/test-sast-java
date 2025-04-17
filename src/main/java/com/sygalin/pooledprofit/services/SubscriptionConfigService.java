@@ -1,0 +1,34 @@
+package com.sygalin.pooledprofit.services;
+
+import com.sygalin.pooledprofit.configurations.AppException;
+import com.sygalin.pooledprofit.entities.Cycles;
+import com.sygalin.pooledprofit.entities.SubscriptionFormConfigs;
+import com.sygalin.pooledprofit.entities.SubscriptionConfigs;
+import com.sygalin.pooledprofit.entities.SubscriptionCriteriaConfigs;
+
+import java.util.List;
+
+public interface SubscriptionConfigService {
+    //SubscriptionConfig
+    List<SubscriptionConfigs> getAllSubscriptionConfigDisabled(Cycles cycle);
+    SubscriptionConfigs getSubscriptionConfigEnabled(Cycles cycle);
+    SubscriptionConfigs getSubscriptionConfigById(Long id);
+    SubscriptionConfigs saveSubscriptionConfig(SubscriptionConfigs subscriptionConfigs) throws AppException;
+    SubscriptionConfigs updateSubscriptionConfig(Long id, SubscriptionConfigs subscriptionConfigs) throws AppException;
+    SubscriptionConfigs deleteSubscriptionConfig(Cycles cycle, Long id) throws AppException;
+
+    //SubscriptionCriteria
+    List<SubscriptionCriteriaConfigs> getAllSubscriptionCriteriaDisabled();
+    List<SubscriptionCriteriaConfigs> getSubscriptionCriteriaEnabled();
+    SubscriptionCriteriaConfigs getSubscriptionCriteriaById(Long id);
+    SubscriptionCriteriaConfigs saveSubscriptionCriteria(SubscriptionCriteriaConfigs subscriptionCriteria) throws AppException;
+    SubscriptionCriteriaConfigs updateSubscriptionCriteria(Long id, SubscriptionCriteriaConfigs subscriptionCriteriaConfigs) throws AppException;
+    SubscriptionCriteriaConfigs deleteSubscriptionCriteria(Long id) throws AppException;
+
+    //Form
+    List<SubscriptionFormConfigs> getAllSubscriptionFormCriteriaDisabled();
+    List<SubscriptionFormConfigs> getSubscriptionFormCriteriaEnabled();
+    SubscriptionFormConfigs saveSubscriptionFormCriteria(SubscriptionFormConfigs subscriptionFormConfigs) throws AppException;
+    SubscriptionFormConfigs updateSubscriptionFormCriteria(Long id, SubscriptionFormConfigs subscriptionFormConfigs) throws AppException;
+    SubscriptionFormConfigs deleteSubscriptionFormCriteria(Long id) throws AppException;
+}

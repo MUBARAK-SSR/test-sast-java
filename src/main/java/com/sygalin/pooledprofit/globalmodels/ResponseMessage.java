@@ -13,5 +13,5 @@ public class ResponseMessage<T> {
     private int code;
     private String error;
     private String message;
-    private ArrayList<T> data;
+    private ArrayList<T> data=new ArrayList<>();
 }

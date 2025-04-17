@@ -1,0 +1,14 @@
+package com.sygalin.pooledprofit.dao;
+
+import com.sygalin.pooledprofit.entities.Cycles;
+import com.sygalin.pooledprofit.entities.SanctionConfigs;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface SanctionConfigDAO extends JpaRepository<SanctionConfigs, Long> {
+    SanctionConfigs findByCycleAndSanctionConfigId(Cycles cycles, Long id);
+    SanctionConfigs findByCycleAndActiveTrue(Cycles cycle);
+    List<SanctionConfigs> findByCycleAndActiveFalse(Cycles cycle);
+}
+

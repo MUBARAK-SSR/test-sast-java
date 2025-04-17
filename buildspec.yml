@@ -1,0 +1,21 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo Building Docker image
+      - docker build -t assoease-pooledprofit-dev:latest .
+      - echo Logging in to Amazon ECR
+      - docker login -u AWS -p $(aws ecr get-login-password --region us-west-2) 567765662015.dkr.ecr.us-west-2.amazonaws.com
+      - echo tagging 
+      - docker tag assoease-pooledprofit-dev:latest 567765662015.dkr.ecr.us-west-2.amazonaws.com/assoease-pooledprofit-dev:latest
+      - docker push 567765662015.dkr.ecr.us-west-2.amazonaws.com/assoease-pooledprofit-dev:latest
+  post_build:
+    commands:
+      - echo fin
+      - echo Build completed on `date`
+ 
+
+artifacts:
+  files: '**/*'

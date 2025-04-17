@@ -2,6 +2,7 @@ package com.sygalin.pooledprofit.configurations;
 
 
 import jakarta.persistence.EntityManagerFactory;
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.jdbc.DataSourceBuilder;
@@ -16,6 +17,9 @@ import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+import software.amazon.awssdk.services.secretsmanager.SecretsManagerClient;
+import software.amazon.awssdk.services.secretsmanager.model.GetSecretValueRequest;
+import software.amazon.awssdk.services.secretsmanager.model.GetSecretValueResponse;
 
 import javax.sql.DataSource;
 import java.util.HashMap;
@@ -31,34 +35,55 @@ enum DataSourceType {
 public class DataSourceConfig {
     @Value("${application.database}")
     private String database;
-    @Value("${application.username}")
-    private String username;
-    @Value("${application.password}")
-    private String pwd;
-    @Value("${application.url-write}")
-    private String urlWrite;
-    @Value("${application.url-read}")
-    private String urlRead;
-    @Value("${application.dbname}")
-    private String dbName;
-    @Value("${application.JWT-KEY}")
-    private String jwtKey;
+    @Value("${application.ASSOEASE-KEYS}")
+    private String secretName;
 
     @Bean(name = "readDataSource")
     public DataSource readDataSource() {
+        SecretsManagerClient secretsManagerClient = SecretsManagerClient.create();
+        GetSecretValueResponse getSecretValueResponse= secretsManagerClient.getSecretValue(
+                GetSecretValueRequest.builder().secretId(secretName).build());
+        String secretString = getSecretValueResponse.secretString();
+        JSONObject secretObject = new JSONObject(secretString);
+        String username = secretObject.getString("DB_USERNAME");
+        String pwd = secretObject.getString("DB_PASSWORD");
+        String url = secretObject.getString("DB_HOST_READ");
+        String dbName = secretObject.getString("DB_NAME");
+        String driver = switch (database) {
+            case "postgreSQL" -> "org.postgresql.Driver";
+            case "mySQL" -> "com.mysql.cj.jdbc.Driver";
+            case "H2" -> "org.h2.Driver";
+            default -> "";
+        };
         DataSourceBuilder readDataSource = DataSourceBuilder.create();
-         readDataSource.url(urlRead);
-         readDataSource.driverClassName("com.mysql.cj.jdbc.Driver");
-        readDataSource.username("root");
-        readDataSource.password("");
+        readDataSource.url("jdbc:postgresql://"+url+"/"+dbName);
+        readDataSource.driverClassName(driver);
+        readDataSource.username(username);
+        readDataSource.password(pwd);
         return readDataSource.build();
     }
 
     @Bean(name = "writeDataSource")
     public DataSource writeDataSource() {
+        SecretsManagerClient secretsManagerClient = SecretsManagerClient.create();
+        GetSecretValueResponse getSecretValueResponse= secretsManagerClient.getSecretValue(
+                GetSecretValueRequest.builder().secretId(secretName).build());
+        String secretString = getSecretValueResponse.secretString();
+        JSONObject secretObject = new JSONObject(secretString);
+        String username = secretObject.getString("DB_USERNAME");
+        String pwd = secretObject.getString("DB_PASSWORD");
+        String url = secretObject.getString("DB_HOST_WRITE");
+        String dbName = secretObject.getString("DB_NAME");
+
+        String driver = switch (database) {
+            case "postgreSQL" -> "org.postgresql.Driver";
+            case "mySQL" -> "com.mysql.cj.jdbc.Driver";
+            case "H2" -> "org.h2.Driver";
+            default -> "";
+        };
         DataSourceBuilder writeDataSource = DataSourceBuilder.create();
-        writeDataSource.url(urlWrite);
-        writeDataSource.driverClassName("org.postgresql.Driver");
+        writeDataSource.url("jdbc:postgresql://"+url+"/"+dbName);
+        writeDataSource.driverClassName(driver);
         writeDataSource.username(username);
         writeDataSource.password(pwd);
         return writeDataSource.build();
@@ -95,7 +120,7 @@ public class DataSourceConfig {
     public EntityManagerFactory entityManagerFactory(@Qualifier("dataSource") DataSource dataSource) {
         LocalContainerEntityManagerFactoryBean em = new LocalContainerEntityManagerFactoryBean();
         em.setDataSource(dataSource);
-        em.setPackagesToScan("com.sygalin.pooledprofit.entities");
+        em.setPackagesToScan("com.sygalin.membership.entities");
         em.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
         //em.setJpaPropertyMap(additionalProperties());
         em.afterPropertiesSet();
@@ -114,6 +139,4 @@ public class DataSourceConfig {
         jpaTransactionManager.setEntityManagerFactory(entityManagerFactory);
         return jpaTransactionManager;
     }
-
-
 }

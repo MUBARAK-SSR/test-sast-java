@@ -5,14 +5,7 @@ spring:
 application:
   name: ASSOCIATION-POOLEDPROFIT
   database: postgreSQL
-  username: dietrich
-  password: dietrich
-  url-write: jdbc:postgresql://192.168.0.122:5432/assoease
-  url-read: jdbc:mysql://192.168.0.122:3306/membership?createDatabaseIfNotExist=true
-  dbname: membership
-  JWT-KEY: ${JWT_KEY_API}
-  CLIENT-SECRET: flFyxdbLaxdYngweN0U+eGx/9mKtn+UWrB3m1ahvdz4F4DZckhqbECEnsdNOCx/JhWLE+D9jLSP5yl3nvqbiL+kpDdkhK/H1
-  VOTING-SECRET: c9344565-7722-4d1b-9197-5722bd22a9f1
-  environment: DEV
+  ASSOEASE-KEYS: ${ASSOEASE-KEY}
+  environment: DEV_PROD
 server:
   port: 1010

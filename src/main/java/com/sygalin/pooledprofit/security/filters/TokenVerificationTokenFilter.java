@@ -77,7 +77,7 @@ public class TokenVerificationTokenFilter extends OncePerRequestFilter {
                     }
                     Collection<GrantedAuthority> authorities = new ArrayList<>();
                     authorities.add(new SimpleGrantedAuthority("USER"));
-                   // authorities.add(new SimpleGrantedAuthority("POOL_USER"));
+                    authorities.add(new SimpleGrantedAuthority("POOL_USER"));
                     request.setAttribute("belong", "ASSOCIATION");
                     if (tontineSecret!=null){
                         System.out.println("la tontine");

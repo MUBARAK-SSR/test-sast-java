@@ -13,5 +13,5 @@ import java.util.List;
 @FeignClient(value = "memberServiceFeignClient", url = "http://")
 public interface MemberServiceFeignClient {
     @GetMapping(value = "/v1/api/systems/members/{member-niu}", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<ResponseMessage<PersonResponseDTO>> getMember(@PathVariable(name = "member-niu") String memberNiu);
+    ResponseEntity<ResponseMessage<PersonResponseDTO>> getMember(@RequestHeader("X-CLIENT") String clientId,@PathVariable(name = "member-niu") String memberNiu);
 }

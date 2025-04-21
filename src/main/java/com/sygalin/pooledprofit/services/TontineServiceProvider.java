@@ -10,6 +10,7 @@ import com.sygalin.pooledprofit.entities.*;
 import com.sygalin.pooledprofit.feignclients.MemberServiceFeignClient;
 import com.sygalin.pooledprofit.globalmodels.ResponseMessage;
 import lombok.AllArgsConstructor;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -36,6 +37,7 @@ public class TontineServiceProvider implements TontineService{
     private OfficesPropositionsDAO officesPropositionsDAO;
     private OfficePropositionValidationsDAO officePropositionValidationsDAO;
     private MemberServiceFeignClient memberServiceFeignClient;
+    private Environment env;
     @Override
     @Transactional
     public Tontines save(Tontines tontines) {
@@ -461,7 +463,9 @@ public class TontineServiceProvider implements TontineService{
     @Transactional(readOnly = true)
     public boolean verifyMemberExistInAssoEase(String memberNiu) {
         try {
-            ResponseEntity<ResponseMessage<PersonResponseDTO>> memberEntity = memberServiceFeignClient.getMember(memberNiu);
+            String clientSecret = env.getProperty("application.CLIENT-SECRET");
+            clientSecret = Base64.getEncoder().encodeToString(clientSecret.getBytes());
+            ResponseEntity<ResponseMessage<PersonResponseDTO>> memberEntity = memberServiceFeignClient.getMember(clientSecret,memberNiu);
             List<PersonResponseDTO> data = Objects.requireNonNull(memberEntity.getBody()).getData();
             if (data.isEmpty())
                 return false;

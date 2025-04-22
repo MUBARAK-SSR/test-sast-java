@@ -13,10 +13,8 @@ import java.math.BigDecimal;
 @Data
 public class ContributionConfigResponseDTO {
     private Long contributionConfigId;
-    @Size(min=0, max=4, message = "The value must not be less than 0 and greater than 4")
     private int maxPartNumber;
     private BigDecimal amountPerShare;
-    @NotNull(message = "This field must not be null")
     private Long minValuePerFraction;
     private CycleDTO cycle;
 }

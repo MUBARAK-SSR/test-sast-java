@@ -156,12 +156,8 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     @Override
     public SubscriptionFormConfigs saveSubscriptionFormCriteria(SubscriptionFormConfigs subscriptionFormConfigs) throws AppException {
         try {
-            if (!activeFormConfigExists()) {
-                subscriptionFormConfigs.setCreateAt(LocalDateTime.now());
-                return subscriptionFormCriteriaDao.save(subscriptionFormConfigs);
-            }else{
-                throw new IllegalStateException("A configuration already exist");
-            }
+            subscriptionFormConfigs.setCreateAt(LocalDateTime.now());
+            return subscriptionFormCriteriaDao.save(subscriptionFormConfigs);
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
@@ -203,12 +199,6 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
 
     protected boolean activeSubscriptionConfigExists(Cycles cycle) {
         return subscriptionConfigDao.findByCycleAndActiveTrue(cycle) != null;
-    }
-    protected boolean activeSubscriptionCriteriaConfigExists() {
-        return subscriptionCriteriaDao.findByActiveTrue() != null;
-    }
-    protected boolean activeFormConfigExists() {
-        return subscriptionFormCriteriaDao.findByActiveTrue() != null;
     }
     protected SubscriptionConfigs existingSubscriptionConfig(Cycles cycle, Long id) {
         return subscriptionConfigDao.findByCycleAndSubscriptionConfigId(cycle,id);

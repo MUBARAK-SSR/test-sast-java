@@ -976,9 +976,11 @@ public class TontineConfigsController {
     public ResponseMessage<?> saveSubscriptionForm(HttpServletRequest request, @RequestBody SubscriptionFormConfigRequestDTO form) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
-            if(request.getAttribute("belong")==null || tontineId == null || tontineId.isEmpty())
-                throw new AppException("We can't find a tontine where this subscription form can be added.", HttpStatus.BAD_REQUEST.value());
-
+            String identification = (String) request.getAttribute("identification");
+            BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
+            if (tontineId == null || tontineId.isEmpty() || identification == null || identification.isEmpty() || belong == null ){
+                throw new  AppException("We can't find a tontine where this subscription form can be added.",HttpStatus.BAD_REQUEST.value());
+            }
             Errors errors = new BeanPropertyBindingResult(form, "form");
             validator.validate(form,errors);
             if (errors.hasErrors())
@@ -987,7 +989,15 @@ public class TontineConfigsController {
             String message;
             int status;
             SubscriptionFormConfigs subscriptionFormConfigs = Mapstruct.mapToSubscriptionFormCriteria(form);
-            SubscriptionCriteriaConfigs subscriptionCriteria = subscriptionConfigService.getSubscriptionCriteriaById(form.getSubscriptionCriteriaId());
+            System.out.println("subscription form "+subscriptionFormConfigs.getField());
+            Tontines tontine = tontineService.getById(tontineId, identification, belong);
+            Cycles activeCycle = tontineService.getActiveCycle(tontine);
+            if (activeCycle==null)
+                throw new AppException("",HttpStatus.INTERNAL_SERVER_ERROR.value());
+
+            SubscriptionConfigs subscriptionConfigEnabled = subscriptionConfigService.getSubscriptionConfigEnabled(activeCycle);
+            System.out.println("subscription config "+subscriptionConfigEnabled.getSubscriptionConfigId());
+            SubscriptionCriteriaConfigs subscriptionCriteria = subscriptionConfigService.getSubscriptionCriteriaById(subscriptionConfigEnabled.getSubscriptionConfigId());
             subscriptionFormConfigs.setSubscriptionCriteria(subscriptionCriteria);
             subscriptionFormConfigs = subscriptionConfigService.saveSubscriptionFormCriteria(subscriptionFormConfigs);
 

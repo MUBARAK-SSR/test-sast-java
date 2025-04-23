@@ -392,9 +392,8 @@ public class Mapstruct {
 
     // Subscription Form configurations
     public static SubscriptionFormConfigs mapToSubscriptionFormCriteria(SubscriptionFormConfigRequestDTO subscriptionFormConfigRequestDTO) {
-        if (subscriptionFormConfigRequestDTO == null)
-            return null;
-
+        /*if (subscriptionFormConfigRequestDTO == null)
+            return null;*/
         SubscriptionFormConfigs subscriptionFormConfig = new SubscriptionFormConfigs();
         subscriptionFormConfig.setFormId(subscriptionFormConfigRequestDTO.getFormId());
         subscriptionFormConfig.setField(subscriptionFormConfigRequestDTO.getField());

@@ -44,6 +44,7 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
                 throw new IllegalStateException("A configuration already exist");
             }else{
                 subscriptionConfig.setCreateAt(LocalDateTime.now());
+                subscriptionConfig.setActive(true);
                 return subscriptionConfigDao.save(subscriptionConfig);
             }
         } catch (Exception e) {

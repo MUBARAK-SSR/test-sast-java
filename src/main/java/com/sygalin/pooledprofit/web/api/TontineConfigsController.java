@@ -768,8 +768,8 @@ public class TontineConfigsController {
         }
     }
 
-    @DeleteMapping("/cycles/{cycleId}/subscriptions")
-    public ResponseMessage<?> deleteSubscription(HttpServletRequest request, @RequestParam Long cycleId, @RequestParam Long id) throws AppException {
+    @DeleteMapping("/cycles/{cycleId}/subscriptions/{id}")
+    public ResponseMessage<?> deleteSubscription(HttpServletRequest request, @PathVariable Long cycleId, @PathVariable Long id) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");

@@ -163,8 +163,7 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     public SubscriptionFormConfigs saveSubscriptionFormCriteria(SubscriptionFormConfigs subscriptionFormConfigs) throws AppException {
         try {
             subscriptionFormConfigs.setCreateAt(LocalDateTime.now());
-            //return subscriptionFormCriteriaDao.save(subscriptionFormConfigs);
-            return null;
+            return subscriptionFormCriteriaDao.save(subscriptionFormConfigs);
         } catch (Exception e) {
             e.printStackTrace();
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());

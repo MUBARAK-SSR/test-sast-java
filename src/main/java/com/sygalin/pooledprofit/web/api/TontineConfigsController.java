@@ -989,21 +989,14 @@ public class TontineConfigsController {
             String message;
             int status;
             SubscriptionFormConfigs subscriptionFormConfigs = Mapstruct.mapToSubscriptionFormCriteria(form);
-            System.out.println("subscription form "+subscriptionFormConfigs.getField());
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            System.out.println("Tontine "+tontine.getTitle());
             Cycles activeCycle = tontineService.getActiveCycle(tontine);
-            System.out.println("Cycle "+activeCycle.getCycleId());
             if (activeCycle==null)
-                throw new AppException("",HttpStatus.INTERNAL_SERVER_ERROR.value());
-
+                throw new AppException("We have not found an active cycle for this tontine.",HttpStatus.INTERNAL_SERVER_ERROR.value());
             SubscriptionConfigs subscriptionConfigEnabled = subscriptionConfigService.getSubscriptionConfigEnabled(activeCycle);
-            System.out.println("subscription config "+subscriptionConfigEnabled.getSubscriptionConfigId());
             SubscriptionCriteriaConfigs subscriptionCriteria = subscriptionConfigService.getSubscriptionCriteriaByIdAndSubscription(form.getSubscriptionCriteriaId(),subscriptionConfigEnabled);
             subscriptionFormConfigs.setSubscriptionCriteria(subscriptionCriteria);
-            System.out.println("Form "+subscriptionFormConfigs.toString());
             subscriptionFormConfigs = subscriptionConfigService.saveSubscriptionFormCriteria(subscriptionFormConfigs);
-
             if (subscriptionFormConfigs == null) {
                 message = "Registration failed.";
                 status = HttpStatus.BAD_REQUEST.value();

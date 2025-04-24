@@ -21,6 +21,7 @@ public interface SubscriptionConfigService {
     List<SubscriptionCriteriaConfigs> getAllSubscriptionCriteriaDisabled();
     List<SubscriptionCriteriaConfigs> getSubscriptionCriteriaEnabled();
     SubscriptionCriteriaConfigs getSubscriptionCriteriaById(Long id);
+    SubscriptionCriteriaConfigs getSubscriptionCriteriaByIdAndSubscription(Long id,SubscriptionConfigs subscriptionConfig);
     SubscriptionCriteriaConfigs saveSubscriptionCriteria(SubscriptionCriteriaConfigs subscriptionCriteria) throws AppException;
     SubscriptionCriteriaConfigs updateSubscriptionCriteria(Long id, SubscriptionCriteriaConfigs subscriptionCriteriaConfigs) throws AppException;
     SubscriptionCriteriaConfigs deleteSubscriptionCriteria(Long id) throws AppException;

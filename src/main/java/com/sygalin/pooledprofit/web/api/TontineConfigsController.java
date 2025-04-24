@@ -999,7 +999,7 @@ public class TontineConfigsController {
 
             SubscriptionConfigs subscriptionConfigEnabled = subscriptionConfigService.getSubscriptionConfigEnabled(activeCycle);
             System.out.println("subscription config "+subscriptionConfigEnabled.getSubscriptionConfigId());
-            SubscriptionCriteriaConfigs subscriptionCriteria = subscriptionConfigService.getSubscriptionCriteriaById(subscriptionConfigEnabled.getSubscriptionConfigId());
+            SubscriptionCriteriaConfigs subscriptionCriteria = subscriptionConfigService.getSubscriptionCriteriaByIdAndSubscription(form.getSubscriptionCriteriaId(),subscriptionConfigEnabled);
             subscriptionFormConfigs.setSubscriptionCriteria(subscriptionCriteria);
             subscriptionFormConfigs = subscriptionConfigService.saveSubscriptionFormCriteria(subscriptionFormConfigs);
 

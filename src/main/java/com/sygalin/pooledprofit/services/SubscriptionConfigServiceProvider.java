@@ -102,6 +102,11 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     }
 
     @Override
+    public SubscriptionCriteriaConfigs getSubscriptionCriteriaByIdAndSubscription(Long id, SubscriptionConfigs subscriptionConfig) {
+        return subscriptionCriteriaDao.findBySubscriptionCriteriaIdAndSubscriptionConfigAndActive(id,subscriptionConfig,true).orElseThrow();
+    }
+
+    @Override
     public SubscriptionCriteriaConfigs saveSubscriptionCriteria(SubscriptionCriteriaConfigs subscriptionCriteria) throws AppException {
         try {
             subscriptionCriteria.setCreateAt(LocalDateTime.now());

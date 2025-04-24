@@ -49,6 +49,7 @@ public class FinancialAccountConfigServiceProvider implements FinancialAccountCo
             }else{
                 financialAccountConfigBankAccount.setFinancialAccountConfigBankAccountId(UUID.randomUUID().toString());
                 financialAccountConfigBankAccount.setCreateAt(LocalDateTime.now());
+                financialAccountConfigBankAccount.setActive(true);
                 return financialAccountConfigBankAccountDao.save(financialAccountConfigBankAccount);
             }
         } catch (Exception e) {
@@ -118,6 +119,7 @@ public class FinancialAccountConfigServiceProvider implements FinancialAccountCo
             }else{
                 financialAccountConfigMobileAccount.setFinancialAccountConfigMobileAccountId(UUID.randomUUID().toString());
                 financialAccountConfigMobileAccount.setCreateAt(LocalDateTime.now());
+                financialAccountConfigMobileAccount.setActive(true);
                 return financialAccountConfigMobileAccountDao.save(financialAccountConfigMobileAccount);
             }
         } catch (Exception e) {

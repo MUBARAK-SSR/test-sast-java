@@ -1,6 +1,7 @@
 package com.sygalin.pooledprofit.services;
 
 import com.sygalin.pooledprofit.configurations.AppException;
+import com.sygalin.pooledprofit.configurations.SubscriptionConfigType;
 import com.sygalin.pooledprofit.dao.SubscriptionFormCriteriaDAO;
 import com.sygalin.pooledprofit.dao.SubscriptionConfigDAO;
 import com.sygalin.pooledprofit.dao.SubscriptionCriteriaDAO;
@@ -40,8 +41,9 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     @Override
     public SubscriptionConfigs saveSubscriptionConfig(SubscriptionConfigs subscriptionConfig) throws AppException{
         try {
-            if (activeSubscriptionConfigExists(subscriptionConfig.getCycle())) {
-                throw new IllegalStateException("A configuration already exist");
+            if (activeSubscriptionConfigExists(subscriptionConfig.getCycle(), subscriptionConfig.getSubscriptionConfigType())) {
+
+                throw new IllegalStateException("The "+ subscriptionConfig.getSubscriptionConfigType().toString() +" subscription configuration already exist.");
             }else{
                 subscriptionConfig.setCreateAt(LocalDateTime.now());
                 subscriptionConfig.setActive(true);
@@ -63,7 +65,7 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
                 subscriptionConfigDao.save(existingConfig);
                 return subscriptionConfigDao.save(subscriptionConfigs);
             } else {
-                throw new IllegalStateException("The update is impossible");
+                throw new IllegalStateException("Subscription configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -79,7 +81,7 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
                 config.setDeleteAt(LocalDateTime.now());
                 return subscriptionConfigDao.save(config);
             } else {
-                throw new IllegalStateException("Configuration not found");
+                throw new IllegalStateException("Subscription configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -128,7 +130,7 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
                 subscriptionCriteriaDao.save(existingConfig);
                 return subscriptionCriteriaDao.save(subscriptionCriteriaConfigs);
             } else {
-                throw new IllegalStateException("The update is not possible");
+                throw new IllegalStateException("Subscription criteria configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -144,7 +146,7 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
                 config.setDeleteAt(LocalDateTime.now());
                 return subscriptionCriteriaDao.save(config);
             } else {
-                throw new IllegalStateException("Configuration not found");
+                throw new IllegalStateException("Subscription criteria configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -183,7 +185,7 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
                 return subscriptionFormCriteriaDao.save(subscriptionFormConfigs);
 
             } else {
-                throw new IllegalStateException("The update is not possible");
+                throw new IllegalStateException("Subscription form configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -199,15 +201,15 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
                 config.setDeleteAt(LocalDateTime.now());
                 return subscriptionFormCriteriaDao.save(config);
             } else {
-                throw new IllegalStateException("Configuration not found");
+                throw new IllegalStateException("Subscription form configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
 
-    protected boolean activeSubscriptionConfigExists(Cycles cycle) {
-        return subscriptionConfigDao.findByCycleAndActiveTrue(cycle) != null;
+    protected boolean activeSubscriptionConfigExists(Cycles cycle, SubscriptionConfigType subscriptionConfigType) {
+        return subscriptionConfigDao.findByCycleAndTypeAndActiveTrue(cycle, subscriptionConfigType) != null;
     }
     protected SubscriptionConfigs existingSubscriptionConfig(Cycles cycle, Long id) {
         return subscriptionConfigDao.findByCycleAndSubscriptionConfigId(cycle,id);

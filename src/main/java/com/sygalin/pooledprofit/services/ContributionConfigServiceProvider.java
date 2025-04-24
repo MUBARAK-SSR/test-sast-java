@@ -32,7 +32,7 @@ public class ContributionConfigServiceProvider implements ContributionConfigServ
         try {
             Cycles cycle = contributionConfigs.getCycle();
             if (contributionConfigs.isActive() && activeContributionConfigExists(cycle)) {
-                throw new IllegalStateException("An active configuration already exists.");
+                throw new IllegalStateException("Contribution configuration already exists.");
             }
         }catch (Exception e) {
             e.printStackTrace();
@@ -52,7 +52,7 @@ public class ContributionConfigServiceProvider implements ContributionConfigServ
                 config.setDeleteAt(LocalDateTime.now());
                 return contributionConfigDao.save(config);
             } else {
-                throw new IllegalStateException("Configuration not found ");
+                throw new IllegalStateException("Contribution configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -72,7 +72,7 @@ public class ContributionConfigServiceProvider implements ContributionConfigServ
                 return contributionConfigDao.save(contributionConfigs);
 
             } else {
-                throw new IllegalArgumentException("The update is not possible");
+                throw new IllegalArgumentException("Contribution configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());

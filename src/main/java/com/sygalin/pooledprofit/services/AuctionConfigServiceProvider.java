@@ -1,6 +1,7 @@
 package com.sygalin.pooledprofit.services;
 
 import com.sygalin.pooledprofit.configurations.AppException;
+import com.sygalin.pooledprofit.configurations.AuctionConfigType;
 import com.sygalin.pooledprofit.dao.AuctionConfigDAO;
 import com.sygalin.pooledprofit.entities.AuctionConfigs;
 import com.sygalin.pooledprofit.entities.Cycles;
@@ -23,7 +24,7 @@ public class AuctionConfigServiceProvider implements AuctionConfigService{
     }
 
     @Override
-    public AuctionConfigs getEnabled(Cycles cycle) {
+    public List<AuctionConfigs> getEnabled(Cycles cycle) {
         return getAuctionConfigEnabled(cycle);
     }
 
@@ -31,8 +32,8 @@ public class AuctionConfigServiceProvider implements AuctionConfigService{
     public AuctionConfigs save(AuctionConfigs auctionConfigs) throws AppException {
         try {
             Cycles cycle = auctionConfigs.getCycle();
-            if (activeAuctionConfigExists(cycle)) {
-                throw new IllegalStateException("An active configuration already exists.");
+            if (activeAuctionConfigExists(cycle, auctionConfigs.getAuctionConfigType())) {
+                throw new IllegalStateException("The "+ auctionConfigs.getAuctionConfigType().toString() +" auction configuration already exists.");
             }
             auctionConfigs.setCreateAt(LocalDateTime.now());
             return auctionConfigDao.save(auctionConfigs);
@@ -56,7 +57,7 @@ public class AuctionConfigServiceProvider implements AuctionConfigService{
                 auctionConfigs.setCreateAt(LocalDateTime.now());
                 return auctionConfigDao.save(auctionConfigs);
             }else{
-                throw new IllegalStateException("The update is a failure.");
+                throw new IllegalStateException("Auction configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -73,19 +74,19 @@ public class AuctionConfigServiceProvider implements AuctionConfigService{
                 config.setDeleteAt(LocalDateTime.now());
                 return auctionConfigDao.save(config);
             }else{
-                throw new IllegalStateException("The deletion is a failure.");
+                throw new IllegalStateException("Auction configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
-    protected boolean activeAuctionConfigExists(Cycles cycle) {
-        return auctionConfigDao.findByCycleAndActiveTrue(cycle) != null;
+    protected boolean activeAuctionConfigExists(Cycles cycle, AuctionConfigType auctionConfigType) {
+        return auctionConfigDao.findByCycleAndTypeAndActiveTrue(cycle, auctionConfigType) != null;
     }
     protected AuctionConfigs existingAuctionConfig(Cycles cycle, Long id){
         return auctionConfigDao.findByCycleAndAuctionConfigId(cycle,id);
     }
-    protected AuctionConfigs getAuctionConfigEnabled(Cycles cycle){
+    protected List<AuctionConfigs> getAuctionConfigEnabled(Cycles cycle){
         return auctionConfigDao.findByCycleAndActiveTrue(cycle);
     }
     protected List<AuctionConfigs> getAuctionConfigDisabled(Cycles cycle){

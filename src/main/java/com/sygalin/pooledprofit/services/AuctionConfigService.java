@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface AuctionConfigService {
     List<AuctionConfigs> getAllDisabled(Cycles cycle);
-    AuctionConfigs getEnabled(Cycles cycle);
+    List<AuctionConfigs> getEnabled(Cycles cycle);
     AuctionConfigs save(AuctionConfigs auctionConfigs) throws AppException;
     AuctionConfigs update(Long id, AuctionConfigs auctionConfigs) throws AppException;
     AuctionConfigs delete(Cycles cycle, Long id) throws AppException;

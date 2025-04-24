@@ -45,7 +45,7 @@ public class FinancialAccountConfigServiceProvider implements FinancialAccountCo
     public FinancialAccountConfigBankAccounts saveFinancialBankAccount(FinancialAccountConfigBankAccounts financialAccountConfigBankAccount) throws AppException {
         try {
             if (financialAccountConfigBankAccountDao.existsByBankNumber(financialAccountConfigBankAccount.getBankNumber())) {
-                throw  new IllegalAccessException("The account bank exist");
+                throw  new IllegalAccessException("Financial account bank exist.");
             }else{
                 financialAccountConfigBankAccount.setFinancialAccountConfigBankAccountId(UUID.randomUUID().toString());
                 financialAccountConfigBankAccount.setCreateAt(LocalDateTime.now());
@@ -68,7 +68,7 @@ public class FinancialAccountConfigServiceProvider implements FinancialAccountCo
 
                 return financialAccountConfigBankAccountDao.save(existingConfig);
             } else {
-                throw  new IllegalAccessException("The update is impossible");
+                throw  new IllegalAccessException("Financial bank account configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -84,7 +84,7 @@ public class FinancialAccountConfigServiceProvider implements FinancialAccountCo
                 config.setDeleteAt(LocalDateTime.now());
                 return financialAccountConfigBankAccountDao.save(config);
             } else {
-                throw new IllegalAccessException("Configuration not found ");
+                throw new IllegalAccessException("Financial bank account configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -115,7 +115,7 @@ public class FinancialAccountConfigServiceProvider implements FinancialAccountCo
     public FinancialAccountConfigMobileAccounts saveFinancialMobileAccount(FinancialAccountConfigMobileAccounts financialAccountConfigMobileAccount) throws AppException {
         try {
             if (financialAccountConfigMobileAccountDao.existsByMobileNumber(financialAccountConfigMobileAccount.getMobileNumber())) {
-                throw  new IllegalAccessException("The account mobile exist");
+                throw  new IllegalAccessException("Financial account mobile exist.");
             }else{
                 financialAccountConfigMobileAccount.setFinancialAccountConfigMobileAccountId(UUID.randomUUID().toString());
                 financialAccountConfigMobileAccount.setCreateAt(LocalDateTime.now());
@@ -138,7 +138,7 @@ public class FinancialAccountConfigServiceProvider implements FinancialAccountCo
 
                 return financialAccountConfigMobileAccountDao.save(existingConfig);
             } else {
-                throw new IllegalAccessException("The update is impossible");
+                throw new IllegalAccessException("Financial mobile account configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -155,7 +155,7 @@ public class FinancialAccountConfigServiceProvider implements FinancialAccountCo
                 config.setDeleteAt(LocalDateTime.now());
                 return financialAccountConfigMobileAccountDao.save(config);
             } else {
-                throw new IllegalAccessException("Configuration not found");
+                throw new IllegalAccessException("Financial mobile account configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());

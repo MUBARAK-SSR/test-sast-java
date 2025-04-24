@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface SanctionConfigService {
     List<SanctionConfigs> getAllDisabled(Cycles cycle);
-    SanctionConfigs getEnabled(Cycles cycle);
+    List<SanctionConfigs> getEnabled(Cycles cycle);
     SanctionConfigs save(SanctionConfigs sanctionConfigs) throws AppException;
     SanctionConfigs update(Long id, SanctionConfigs sanctionConfigs) throws AppException;
     SanctionConfigs delete(Cycles cycle, Long id) throws AppException;

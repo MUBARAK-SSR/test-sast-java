@@ -32,7 +32,7 @@ public class LoanConfigServiceProvider implements LoanConfigService{
         try {
             Cycles cycle = loanConfigs.getCycle();
             if (loanConfigs.isActive() && activeLoanConfigExists(cycle)) {
-                throw new IllegalStateException("A configuration already exist.");
+                throw new IllegalStateException("Loan configuration already exist.");
             }
             loanConfigs.setCreateAt(LocalDateTime.now());
             return loanConfigDao.save(loanConfigs);
@@ -55,7 +55,7 @@ public class LoanConfigServiceProvider implements LoanConfigService{
                 return loanConfigDao.save(loanConfigs);
 
             } else {
-                throw new IllegalStateException("The update is not possible");
+                throw new IllegalStateException("Loan configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
@@ -71,7 +71,7 @@ public class LoanConfigServiceProvider implements LoanConfigService{
                 config.setDeleteAt(LocalDateTime.now());
                 return loanConfigDao.save(config);
             } else {
-                throw new IllegalStateException("Configuration not found");
+                throw new IllegalStateException("Loan configuration not found.");
             }
         } catch (Exception e) {
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());

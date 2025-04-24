@@ -43,7 +43,6 @@ public class SSOController {
             claimsKey.add("MNIU");
             claimsKey.add("STATE");
             claimsKey.add("VOTING");
-            System.out.println("Tontineeeeeeeeeeeeee");
             Map<String, String> claims = tokenManager.getClaims(claimsKey, memberToken);
             String associationId = claims.get("A-KEY");
             System.out.println("association "+associationId);
@@ -58,6 +57,7 @@ public class SSOController {
             String state = claims.get("STATE");
             state = state.substring(1,state.length()-1);
             Tontines tontine = tontineService.getByIdWithoutBelong(tontineId, associationId);
+            System.out.println("Tontineeeeeeeeeeeeee");
             Participants participant = subscriberService.getParcipantByObjectIdOrEmail(objectId);
             if (participant==null)
                 throw new AppException("We're having trouble identifying you.",HttpStatus.BAD_REQUEST.value());

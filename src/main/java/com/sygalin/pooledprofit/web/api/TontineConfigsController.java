@@ -993,7 +993,9 @@ public class TontineConfigsController {
             Cycles activeCycle = tontineService.getCycleById(tontine,cycleId);
             if (activeCycle==null)
                 throw new AppException("We have not found an active cycle for this tontine.",HttpStatus.INTERNAL_SERVER_ERROR.value());
+            System.out.println("form "+form.getField());
             SubscriptionConfigs subscriptionConfigEnabled = subscriptionConfigService.getSubscriptionConfigEnabled(activeCycle);
+            System.out.println("sub "+subscriptionConfigEnabled.getSubscriptionConfigId());
             SubscriptionCriteriaConfigs subscriptionCriteria = subscriptionConfigService.getSubscriptionCriteriaByIdAndSubscription(form.getSubscriptionCriteriaId(),subscriptionConfigEnabled);
             subscriptionFormConfigs.setSubscriptionCriteria(subscriptionCriteria);
             subscriptionFormConfigs = subscriptionConfigService.saveSubscriptionFormCriteria(subscriptionFormConfigs);

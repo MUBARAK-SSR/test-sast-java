@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping(path = "/v1/api/manager/tontines/settings")
+@RequestMapping(path = "/v1/api/settings/tontines/")
 @AllArgsConstructor
 public class TontineConfigsController {
     private Validator validator;
@@ -30,8 +30,8 @@ public class TontineConfigsController {
     private TontineService tontineService;
 
     // Auction Configurations
-    @GetMapping("/auctions")
-    public ResponseMessage<AuctionConfigResponseDTO> getAuction(@RequestParam Long cycleId, HttpServletRequest request) throws AppException {
+    @GetMapping("/cycles/{cycleId}/auctions")
+    public ResponseMessage<AuctionConfigResponseDTO> getAuction(@PathVariable Long cycleId, HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -65,8 +65,8 @@ public class TontineConfigsController {
 
     }
 
-    @PostMapping("/auctions")
-    public ResponseMessage<?> saveAuction(@RequestBody AuctionConfigRequestDTO auction, HttpServletRequest request) throws AppException {
+    @PostMapping("/cycles/{cycleId}/auctions")
+    public ResponseMessage<?> saveAuction(@PathVariable Long cycleId,@RequestBody AuctionConfigRequestDTO auction, HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -83,7 +83,7 @@ public class TontineConfigsController {
             int status;
             AuctionConfigs auctionConfig = Mapstruct.mapToAuctionConfig(auction);
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            Cycles cycle = tontineService.getCycleById(tontine,auction.getCycleId());
+            Cycles cycle = tontineService.getCycleById(tontine,cycleId);
             auctionConfig.setCycle(cycle);
             auctionConfig = auctionConfigService.save(auctionConfig);
 
@@ -107,8 +107,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PutMapping("/auctions")
-    public ResponseMessage<?> updateAuction(@RequestParam Long id, @RequestBody AuctionConfigRequestDTO auction, HttpServletRequest request) throws AppException {
+    @PutMapping("/cycles/{cycleId}/auctions/{id}")
+    public ResponseMessage<?> updateAuction(@PathVariable Long cycleId,@PathVariable Long id, @RequestBody AuctionConfigRequestDTO auction, HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -126,7 +126,7 @@ public class TontineConfigsController {
             int status;
             AuctionConfigs auctionConfig = Mapstruct.mapToAuctionConfig(auction);
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            Cycles cycle = tontineService.getCycleById(tontine,auction.getCycleId());
+            Cycles cycle = tontineService.getCycleById(tontine,cycleId);
             auctionConfig.setCycle(cycle);
             auctionConfig = auctionConfigService.update(id,auctionConfig);
 
@@ -150,8 +150,8 @@ public class TontineConfigsController {
         }
     }
 
-    @DeleteMapping("/auction")
-    public ResponseMessage<?> deleteAuction(HttpServletRequest request, @RequestParam Long cycleId, @RequestParam Long id) throws AppException {
+    @DeleteMapping("/cycles/{cycleId}/auction/{id}")
+    public ResponseMessage<?> deleteAuction(HttpServletRequest request, @PathVariable Long cycleId, @PathVariable Long id) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -186,8 +186,8 @@ public class TontineConfigsController {
     }
 
     // Contribution Configurations
-    @GetMapping("/contributions")
-    public ResponseMessage<ContributionConfigResponseDTO> getContribution(@RequestParam Long cycleId, HttpServletRequest request) throws AppException {
+    @GetMapping("/cycles/{cycleId}/contributions")
+    public ResponseMessage<ContributionConfigResponseDTO> getContribution(@PathVariable Long cycleId, HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -220,8 +220,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PostMapping("/contributions")
-    public ResponseMessage<?> saveContribution(HttpServletRequest request, @RequestBody ContributionConfigRequestDTO contribution) throws AppException {
+    @PostMapping("/cycles/{cycleId}/contributions")
+    public ResponseMessage<?> saveContribution(HttpServletRequest request,@PathVariable Long cycleId, @RequestBody ContributionConfigRequestDTO contribution) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -239,7 +239,7 @@ public class TontineConfigsController {
             int status;
             ContributionConfigs contributionConfig = Mapstruct.mapToContributionConfig(contribution);
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            Cycles cycle = tontineService.getCycleById(tontine,contribution.getCycleId());
+            Cycles cycle = tontineService.getCycleById(tontine,cycleId);
             contributionConfig.setCycle(cycle);
             contributionConfig = contributionConfigService.save(contributionConfig);
 
@@ -263,8 +263,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PutMapping("/contributions")
-    public ResponseMessage<?> updateContribution(HttpServletRequest request, @RequestParam Long id, @RequestBody ContributionConfigRequestDTO contribution) throws AppException {
+    @PutMapping("/cycles/{cycleId}/contributions/{id}")
+    public ResponseMessage<?> updateContribution(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id, @RequestBody ContributionConfigRequestDTO contribution) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -282,7 +282,7 @@ public class TontineConfigsController {
             int status;
             ContributionConfigs contributionConfig = Mapstruct.mapToContributionConfig(contribution);
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            Cycles cycle = tontineService.getCycleById(tontine,contribution.getCycleId());
+            Cycles cycle = tontineService.getCycleById(tontine,cycleId);
             contributionConfig.setCycle(cycle);
             contributionConfig = contributionConfigService.update(id,contributionConfig);
 
@@ -306,8 +306,8 @@ public class TontineConfigsController {
         }
     }
 
-    @DeleteMapping("/contributions")
-    public ResponseMessage<?> deleteContribution(HttpServletRequest request,@RequestParam Long cycleId, @RequestParam Long id) throws AppException {
+    @DeleteMapping("/cycles/{cycleId}/contributions/{id}")
+    public ResponseMessage<?> deleteContribution(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -342,8 +342,8 @@ public class TontineConfigsController {
     }
 
     // Loan configurations
-    @GetMapping("/loans")
-    public ResponseMessage<LoanConfigResponseDTO> getLoan(HttpServletRequest request, @RequestParam Long cycleId) throws AppException {
+    @GetMapping("/cycles/{cycleId}/loans")
+    public ResponseMessage<LoanConfigResponseDTO> getLoan(HttpServletRequest request, @PathVariable Long cycleId) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -376,8 +376,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PostMapping("/loans")
-    public ResponseMessage<?> saveLoan(HttpServletRequest request, @RequestBody LoanConfigRequestDTO loan) throws AppException {
+    @PostMapping("/cycles/{cycleId}/loans")
+    public ResponseMessage<?> saveLoan(HttpServletRequest request,@PathVariable Long cycleId, @RequestBody LoanConfigRequestDTO loan) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -394,7 +394,7 @@ public class TontineConfigsController {
             int status;
             LoanConfigs loanConfig = Mapstruct.mapToLoanConfig(loan);
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            Cycles cycle = tontineService.getCycleById(tontine,loan.getCycleId());
+            Cycles cycle = tontineService.getCycleById(tontine,cycleId);
             loanConfig.setCycle(cycle);
             loanConfig = loanConfigService.save(loanConfig);
 
@@ -418,8 +418,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PutMapping("/loans")
-    public ResponseMessage<?> updateLoan(HttpServletRequest request, @RequestParam Long id, @RequestBody LoanConfigRequestDTO loan) throws AppException {
+    @PutMapping("/cycles/{cycleId}/loans/{id}")
+    public ResponseMessage<?> updateLoan(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id, @RequestBody LoanConfigRequestDTO loan) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -460,8 +460,8 @@ public class TontineConfigsController {
         }
     }
 
-    @DeleteMapping("/loans")
-    public ResponseMessage<?> deleteLoan(HttpServletRequest request, @RequestParam Long cycleId, @RequestParam Long id) throws AppException {
+    @DeleteMapping("/cycles/{cycleId}/loans/{id}")
+    public ResponseMessage<?> deleteLoan(HttpServletRequest request, @PathVariable Long cycleId, @PathVariable Long id) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -496,8 +496,8 @@ public class TontineConfigsController {
     }
 
     // Sanction configuréations
-    @GetMapping("/sanctions")
-    public ResponseMessage<SanctionConfigResponseDTO> getSanction(HttpServletRequest request, @RequestParam Long cycleId) throws AppException {
+    @GetMapping("/cycles/{cycleId}/sanctions")
+    public ResponseMessage<SanctionConfigResponseDTO> getSanction(HttpServletRequest request, @PathVariable Long cycleId) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -530,8 +530,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PostMapping("/sanctions")
-    public ResponseMessage<?> saveSanction(HttpServletRequest request, @RequestBody SanctionConfigRequestDTO sanction) throws AppException {
+    @PostMapping("/cycles/{cycleId}/sanctions")
+    public ResponseMessage<?> saveSanction(HttpServletRequest request,@PathVariable Long cycleId, @RequestBody SanctionConfigRequestDTO sanction) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -548,7 +548,7 @@ public class TontineConfigsController {
             int status;
             SanctionConfigs sanctionConfig = Mapstruct.mapToSanctionConfig(sanction);
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            Cycles cycle = tontineService.getCycleById(tontine,sanction.getCycleId());
+            Cycles cycle = tontineService.getCycleById(tontine,cycleId);
             sanctionConfig.setCycle(cycle);
             sanctionConfig = sanctionConfigService.save(sanctionConfig);
 
@@ -572,8 +572,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PutMapping("/sanctions")
-    public ResponseMessage<?> updateSanction(HttpServletRequest request, @RequestParam Long id, @RequestBody SanctionConfigRequestDTO sanction) throws AppException {
+    @PutMapping("/cycles/{cycleId}/sanctions/{id}")
+    public ResponseMessage<?> updateSanction(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id, @RequestBody SanctionConfigRequestDTO sanction) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -590,7 +590,7 @@ public class TontineConfigsController {
             int status;
             SanctionConfigs sanctionConfig = Mapstruct.mapToSanctionConfig(sanction);
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            Cycles cycle = tontineService.getCycleById(tontine,sanction.getCycleId());
+            Cycles cycle = tontineService.getCycleById(tontine,cycleId);
             sanctionConfig.setCycle(cycle);
             sanctionConfig = sanctionConfigService.update(id,sanctionConfig);
 
@@ -614,8 +614,8 @@ public class TontineConfigsController {
         }
     }
 
-    @DeleteMapping("/sanctions")
-    public ResponseMessage<?> deleteSanction(HttpServletRequest request,@RequestParam Long cycleId, @RequestParam Long id) throws AppException {
+    @DeleteMapping("/cycles/{cycleId}/sanctions/{id}")
+    public ResponseMessage<?> deleteSanction(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -650,8 +650,8 @@ public class TontineConfigsController {
     }
 
     // Subscription configurations
-    @GetMapping("/subscriptions")
-    public ResponseMessage<SubscriptionConfigReposneDTO> getSubscription(HttpServletRequest request, @RequestParam Long cycleId) throws AppException{
+    @GetMapping("/cycles/{cycleId}/subscriptions")
+    public ResponseMessage<SubscriptionConfigReposneDTO> getSubscription(HttpServletRequest request, @PathVariable Long cycleId) throws AppException{
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -684,8 +684,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PostMapping("/subscriptions")
-    public ResponseMessage<?> saveSubscription(HttpServletRequest request, @RequestBody SubscriptionConfigRequestDTO subscription) throws AppException {
+    @PostMapping("/cycles/{cycleId}/subscriptions")
+    public ResponseMessage<?> saveSubscription(HttpServletRequest request,@PathVariable Long cycleId, @RequestBody SubscriptionConfigRequestDTO subscription) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -726,8 +726,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PutMapping("/subscriptions")
-    public ResponseMessage<?> updateSubscription(HttpServletRequest request, @RequestParam Long id, @RequestBody SubscriptionConfigRequestDTO subscription) throws AppException {
+    @PutMapping("/cycles/{cycleId}/subscriptions/{id}")
+    public ResponseMessage<?> updateSubscription(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id, @RequestBody SubscriptionConfigRequestDTO subscription) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -744,7 +744,7 @@ public class TontineConfigsController {
             int status;
             SubscriptionConfigs subscriptionConfig = Mapstruct.mapToSubscriptionConfig(subscription);
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            Cycles cycle = tontineService.getCycleById(tontine,subscription.getCycleId());
+            Cycles cycle = tontineService.getCycleById(tontine,cycleId);
             subscriptionConfig.setCycle(cycle);
             subscriptionConfig = subscriptionConfigService.updateSubscriptionConfig(id,subscriptionConfig);
 
@@ -768,7 +768,7 @@ public class TontineConfigsController {
         }
     }
 
-    @DeleteMapping("/subscriptions")
+    @DeleteMapping("/cycles/{cycleId}/subscriptions")
     public ResponseMessage<?> deleteSubscription(HttpServletRequest request, @RequestParam Long cycleId, @RequestParam Long id) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
@@ -804,8 +804,8 @@ public class TontineConfigsController {
     }
 
     // SubscriptionCriteria configurations
-    @GetMapping("/subscription-criterias")
-    public ResponseMessage<SubscriptionCriteriaConfigResponseDTO> getSubscriptionCriteria(HttpServletRequest request) throws AppException {
+    @GetMapping("/cycles/{cycleId}/subscription-criterias")
+    public ResponseMessage<SubscriptionCriteriaConfigResponseDTO> getSubscriptionCriteria(@PathVariable Long cycleId,HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             if(request.getAttribute("belong")==null || tontineId ==  null || tontineId.isEmpty())
@@ -833,8 +833,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PostMapping("/subscription-criterias")
-    public ResponseMessage<?> saveSubscriptionCriteria(HttpServletRequest request, @RequestBody SubscriptionCriteriaConfigRequestDTO subscriptionCriteria) throws AppException {
+    @PostMapping("/cycles/{cycleId}/subscription-criterias")
+    public ResponseMessage<?> saveSubscriptionCriteria(HttpServletRequest request,@PathVariable Long cycleId, @RequestBody SubscriptionCriteriaConfigRequestDTO subscriptionCriteria) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             if(request.getAttribute("belong")==null || tontineId == null || tontineId.isEmpty())
@@ -872,8 +872,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PutMapping("/subscription-criterias")
-    public ResponseMessage<?> updateSubscriptionCriteria(HttpServletRequest request, @RequestParam Long id, @RequestBody SubscriptionCriteriaConfigRequestDTO subscriptionCriteria) throws AppException {
+    @PutMapping("/cycles/{cycleId}/subscription-criterias/{id}")
+    public ResponseMessage<?> updateSubscriptionCriteria(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id, @RequestBody SubscriptionCriteriaConfigRequestDTO subscriptionCriteria) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             if(request.getAttribute("belong")==null || tontineId == null || tontineId.isEmpty())
@@ -911,7 +911,7 @@ public class TontineConfigsController {
         }
     }
 
-    @DeleteMapping("/subscription-criterias")
+    @DeleteMapping("/cycles/{cycleId}/subscription-criterias/{id}")
     public ResponseMessage<?> deleteSubscriptionCriteria(HttpServletRequest request, @RequestParam Long id) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
@@ -943,8 +943,8 @@ public class TontineConfigsController {
     }
 
     // Form configurations
-    @GetMapping("/subscription-form-configs")
-    public ResponseMessage<SubscriptionFormConfigResponseDTO> getSubscriptionForm(HttpServletRequest request) throws  AppException{
+    @GetMapping("/cycles/{cycleId}/subscription-form-configs")
+    public ResponseMessage<SubscriptionFormConfigResponseDTO> getSubscriptionForm(@PathVariable Long cycleId,HttpServletRequest request) throws  AppException{
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             if(request.getAttribute("belong")==null || tontineId == null || tontineId.isEmpty())
@@ -972,8 +972,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PostMapping("/subscription-form-configs")
-    public ResponseMessage<?> saveSubscriptionForm(HttpServletRequest request, @RequestBody SubscriptionFormConfigRequestDTO form) throws AppException {
+    @PostMapping("/cycles/{cycleId}/subscription-form-configs")
+    public ResponseMessage<?> saveSubscriptionForm(HttpServletRequest request,@PathVariable Long cycleId, @RequestBody SubscriptionFormConfigRequestDTO form) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -990,7 +990,7 @@ public class TontineConfigsController {
             int status;
             SubscriptionFormConfigs subscriptionFormConfigs = Mapstruct.mapToSubscriptionFormCriteria(form);
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            Cycles activeCycle = tontineService.getActiveCycle(tontine);
+            Cycles activeCycle = tontineService.getCycleById(tontine,cycleId);
             if (activeCycle==null)
                 throw new AppException("We have not found an active cycle for this tontine.",HttpStatus.INTERNAL_SERVER_ERROR.value());
             SubscriptionConfigs subscriptionConfigEnabled = subscriptionConfigService.getSubscriptionConfigEnabled(activeCycle);
@@ -1017,8 +1017,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PutMapping("/subscription-form-configs")
-    public ResponseMessage<?> updateSubscriptionForm(HttpServletRequest request, @RequestParam Long id, @RequestBody SubscriptionFormConfigRequestDTO form) throws AppException {
+    @PutMapping("/cycles/{cycleId}/subscription-form-configs/{id}")
+    public ResponseMessage<?> updateSubscriptionForm(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id, @RequestBody SubscriptionFormConfigRequestDTO form) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             if(request.getAttribute("belong")==null || tontineId == null || tontineId.isEmpty())
@@ -1056,8 +1056,8 @@ public class TontineConfigsController {
         }
     }
 
-    @DeleteMapping("/subscription-form-configs")
-    public ResponseMessage<?> deleteSubscriptionForm(HttpServletRequest request, @RequestParam Long id) throws AppException {
+    @DeleteMapping("/cycles/{cycleId}/subscription-form-configs/{id}")
+    public ResponseMessage<?> deleteSubscriptionForm(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             if(request.getAttribute("belong")==null || tontineId == null || tontineId.isEmpty())
@@ -1087,8 +1087,8 @@ public class TontineConfigsController {
     }
 
     // FinancialAccount configurations
-    @GetMapping("/financial-accounts")
-    public ResponseMessage<?> getAllFinancialAccounts(HttpServletRequest request, @RequestParam FinancialAccountType financialAccountType) throws AppException {
+    @GetMapping("{tontineId}/financial-accounts")
+    public ResponseMessage<?> getAllFinancialAccounts(HttpServletRequest request,@PathVariable(name = "tontineId") String tontineIdParam, @RequestParam FinancialAccountType financialAccountType) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -1138,8 +1138,8 @@ public class TontineConfigsController {
         }
     }
 
-    @GetMapping("/financial-account")
-    public ResponseMessage<?> getFinancialAccountByNumberAccount(HttpServletRequest request, @RequestParam FinancialAccountType financialAccountType, @RequestParam String numberAccount) throws  AppException{
+    @GetMapping("{tontineId}/financial-account")
+    public ResponseMessage<?> getFinancialAccountByNumberAccount(HttpServletRequest request,@PathVariable(name = "tontineId") String tontineIdParam, @RequestParam FinancialAccountType financialAccountType, @RequestParam String numberAccount) throws  AppException{
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -1189,8 +1189,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PostMapping("/financial-accounts")
-    public ResponseMessage<?> saveFinancialAccount(@RequestBody FinancialAccountConfigRequestDTO financialAccount, HttpServletRequest request) throws AppException {
+    @PostMapping("{tontineId}/financial-accounts")
+    public ResponseMessage<?> saveFinancialAccount(@RequestBody FinancialAccountConfigRequestDTO financialAccount,@PathVariable(name = "tontineId") String tontineIdParam, HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -1257,8 +1257,8 @@ public class TontineConfigsController {
         }
     }
 
-    @PutMapping("/financial-accounts")
-    public ResponseMessage<?> updateFinancialAccount(@RequestParam String id, @RequestBody FinancialAccountConfigRequestDTO financialAccount, HttpServletRequest request) throws AppException {
+    @PutMapping("{tontineId}/financial-accounts/{id}")
+    public ResponseMessage<?> updateFinancialAccount(@PathVariable String id,@PathVariable(name = "tontineId") String tontineIdParam, @RequestBody FinancialAccountConfigRequestDTO financialAccount, HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -1313,8 +1313,8 @@ public class TontineConfigsController {
         }
     }
 
-    @DeleteMapping("/financial-accounts")
-    public ResponseMessage<?> deleteFinancialAccount(@RequestParam String id, @RequestParam FinancialAccountType financialAccountType, HttpServletRequest request) throws AppException {
+    @DeleteMapping("{tontineId}/financial-accounts/{id}")
+    public ResponseMessage<?> deleteFinancialAccount(@PathVariable String id,@PathVariable(name = "tontineId") String tontineIdParam, @RequestParam FinancialAccountType financialAccountType, HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");

@@ -1,5 +1,6 @@
 package com.sygalin.pooledprofit.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -22,6 +23,7 @@ public class FinancialAccountConfigMobileAccounts {
     private Operators operator;
     @ManyToOne
     @JoinColumn(name = "tontine_id")
+    @JsonIgnore
     private Tontines tontine;
     @Column(name = "active")
     private boolean active;

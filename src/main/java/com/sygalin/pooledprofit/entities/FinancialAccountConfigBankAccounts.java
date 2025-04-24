@@ -1,5 +1,6 @@
 package com.sygalin.pooledprofit.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -24,6 +25,7 @@ public class FinancialAccountConfigBankAccounts {
     private boolean active;
     @ManyToOne
     @JoinColumn(name = "tontine_id")
+    @JsonIgnore
     private Tontines tontine;
     @Column(name = "create_at")
     private LocalDateTime createAt;

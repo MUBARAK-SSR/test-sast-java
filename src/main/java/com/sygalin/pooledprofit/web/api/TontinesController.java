@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("v1/api/manager/tontines")
+@RequestMapping("v1/api/tontines")
 @AllArgsConstructor
 public class TontinesController {
     private TontineService tontineService;
@@ -107,8 +107,8 @@ public class TontinesController {
             throw new AppException(e.getMessage(),e.getStatus());
         }
     }
-    @PostMapping("/cycles")
-    public ResponseMessage<?> saveCycle(@RequestBody CycleDTO cycleDTO,HttpServletRequest request) throws AppException {
+    @PostMapping("{tontineId}/cycles")
+    public ResponseMessage<?> saveCycle(@RequestBody CycleDTO cycleDTO,@PathVariable(name = "tontineId") String tontineIdParam,HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -153,8 +153,8 @@ public class TontinesController {
             throw new AppException(e.getMessage(),e.getStatus());
         }
     }
-    @PostMapping("/joins")
-    public ResponseMessage<?> saveRequestToJoin(@RequestParam(name = "for") String joinFor, @RequestBody InviteFromGodFatherRequestDTO requestDTO,HttpServletRequest request) throws AppException {
+    @PostMapping("{tontineId}/joins")
+    public ResponseMessage<?> saveRequestToJoin(@RequestParam(name = "for") String joinFor,@PathVariable(name = "tontineId") String tontineIdParam, @RequestBody InviteFromGodFatherRequestDTO requestDTO,HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -279,8 +279,8 @@ public class TontinesController {
             throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
-    @PostMapping("/offices/workstations")
-    public ResponseMessage<?> saveOfficeWorkstations(@RequestBody WorkstationRequestDTO workstationRequestDTO,HttpServletRequest request) throws AppException {
+    @PostMapping("{tontineId}/offices/workstations")
+    public ResponseMessage<?> saveOfficeWorkstations(@RequestBody WorkstationRequestDTO workstationRequestDTO,@PathVariable(name = "tontineId") String tontineIdParam,HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -313,8 +313,8 @@ public class TontinesController {
             throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
-    @GetMapping("/offices/workstations")
-    public ResponseMessage<?> getOfficeWorkstations(HttpServletRequest request) throws AppException {
+    @GetMapping("{tontineId}/offices/workstations")
+    public ResponseMessage<?> getOfficeWorkstations(@PathVariable(name = "tontineId") String tontineIdParam,HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -336,8 +336,8 @@ public class TontinesController {
             throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
-    @PutMapping("/offices/workstations")
-    public ResponseMessage<?> updateOfficeWorkstations(@RequestBody WorkstationRequestDTO workstationRequestDTO,HttpServletRequest request) throws AppException {
+    @PutMapping("{tontineId}/offices/workstations")
+    public ResponseMessage<?> updateOfficeWorkstations(@RequestBody WorkstationRequestDTO workstationRequestDTO,@PathVariable(name = "tontineId") String tontineIdParam,HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -371,8 +371,8 @@ public class TontinesController {
             throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
-    @GetMapping("/offices/propositions")
-    public ResponseMessage<?> getTontineOfficeProposition(HttpServletRequest request) throws AppException {
+    @GetMapping("{tontineId}/offices/propositions")
+    public ResponseMessage<?> getTontineOfficeProposition(HttpServletRequest request,@PathVariable(name = "tontineId") String tontineIdParam) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -393,8 +393,8 @@ public class TontinesController {
             throw new AppException(e.getMessage(),e.getStatus());
         }
     }
-    @PutMapping("/offices/propositions")
-    public ResponseMessage<?> validationOrRejectValidation(@RequestBody List<@NotNull OfficeValidationDTO> officeValidationDTOList, HttpServletRequest request) throws AppException {
+    @PutMapping("{tontineId}/offices/propositions")
+    public ResponseMessage<?> validationOrRejectValidation(@RequestBody List<@NotNull OfficeValidationDTO> officeValidationDTOList,@PathVariable(name = "tontineId") String tontineIdParam, HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -440,8 +440,8 @@ public class TontinesController {
             throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
-    @DeleteMapping("/offices/propositions")
-    public ResponseMessage<?> deleteTontineOfficeProposition(@RequestParam(name = "proposition") Long propositionId,HttpServletRequest request) throws AppException {
+    @DeleteMapping("{tontineId}/offices/propositions")
+    public ResponseMessage<?> deleteTontineOfficeProposition(@RequestParam(name = "proposition") Long propositionId,@PathVariable(name = "tontineId") String tontineIdParam,HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -469,8 +469,8 @@ public class TontinesController {
             throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
-    @PostMapping("/offices/propositions")
-    public ResponseMessage<?> saveTontineOfficeProposition(@RequestBody List<PropositionForOfficeRequestDTO> propositionForOfficeRequestDTOList,HttpServletRequest request) throws AppException {
+    @PostMapping("{tontineId}/offices/propositions")
+    public ResponseMessage<?> saveTontineOfficeProposition(@RequestBody List<PropositionForOfficeRequestDTO> propositionForOfficeRequestDTOList,@PathVariable(name = "tontineId") String tontineIdParam,HttpServletRequest request) throws AppException {
         try{
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -512,8 +512,8 @@ public class TontinesController {
             throw new AppException(e.getMessage(),e.getStatus());
         }
     }
-    @GetMapping("/offices")
-    public ResponseMessage<?> getTontineOffice(HttpServletRequest request) throws AppException {
+    @GetMapping("{tontineId}/offices")
+    public ResponseMessage<?> getTontineOffice(HttpServletRequest request,@PathVariable(name = "tontineId") String tontineIdParam) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");
@@ -537,8 +537,8 @@ public class TontinesController {
             throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
-    @GetMapping("/subscribers")
-    ResponseMessage<?> getAllSubscriberTontine(HttpServletRequest request) throws AppException {
+    @GetMapping("{tontineId}/subscribers")
+    ResponseMessage<?> getAllSubscriberTontine(HttpServletRequest request,@PathVariable(name = "tontineId") String tontineIdParam) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             String identification = (String) request.getAttribute("identification");

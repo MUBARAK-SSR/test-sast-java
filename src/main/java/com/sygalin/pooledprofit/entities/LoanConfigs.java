@@ -1,5 +1,6 @@
 package com.sygalin.pooledprofit.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -30,5 +31,6 @@ public class LoanConfigs {
     private LocalDateTime deleteAt;
     @ManyToOne
     @JoinColumn(name = "cycle_id")
+    @JsonIgnore
     private Cycles cycle;
 }

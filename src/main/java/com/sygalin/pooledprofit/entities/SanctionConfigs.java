@@ -1,5 +1,6 @@
 package com.sygalin.pooledprofit.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sygalin.pooledprofit.configurations.SanctionConfigType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -37,5 +38,6 @@ public class SanctionConfigs {
     private LocalDateTime deleteAt;
     @ManyToOne
     @JoinColumn(name = "cycle_id")
+    @JsonIgnore
     private Cycles cycle;
 }

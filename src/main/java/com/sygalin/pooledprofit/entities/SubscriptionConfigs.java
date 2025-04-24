@@ -1,5 +1,6 @@
 package com.sygalin.pooledprofit.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sygalin.pooledprofit.configurations.SubscriptionConfigType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -31,6 +32,7 @@ public class SubscriptionConfigs {
     private boolean active = true;
     @ManyToOne
     @JoinColumn(name = "cycle_id")
+    @JsonIgnore
     private Cycles cycle;
     @Column(name = "create_at")
     private LocalDateTime createAt;

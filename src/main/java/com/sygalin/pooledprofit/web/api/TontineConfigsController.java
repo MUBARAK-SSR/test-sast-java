@@ -991,7 +991,9 @@ public class TontineConfigsController {
             SubscriptionFormConfigs subscriptionFormConfigs = Mapstruct.mapToSubscriptionFormCriteria(form);
             System.out.println("subscription form "+subscriptionFormConfigs.getField());
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
+            System.out.println("Tontine "+tontine.getTitle());
             Cycles activeCycle = tontineService.getActiveCycle(tontine);
+            System.out.println("Cycle "+activeCycle.getCycleId());
             if (activeCycle==null)
                 throw new AppException("",HttpStatus.INTERNAL_SERVER_ERROR.value());
 

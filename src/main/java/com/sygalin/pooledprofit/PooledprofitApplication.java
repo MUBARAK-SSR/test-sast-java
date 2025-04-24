@@ -23,6 +23,8 @@ public class PooledprofitApplication {
 	private String secretName;
 	public static void main(String[] args) {
 		TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
+		String assoEaseKeySecretManager = System.getenv("ASSOEASE-KEY");
+		System.out.println("assoEaseKeySecretManager "+assoEaseKeySecretManager);
 		SpringApplication.run(PooledprofitApplication.class, args);
 	}
 

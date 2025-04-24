@@ -912,7 +912,7 @@ public class TontineConfigsController {
     }
 
     @DeleteMapping("/cycles/{cycleId}/subscription-criterias/{id}")
-    public ResponseMessage<?> deleteSubscriptionCriteria(HttpServletRequest request, @RequestParam Long id) throws AppException {
+    public ResponseMessage<?> deleteSubscriptionCriteria(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
             if(request.getAttribute("belong")==null || tontineId == null || tontineId.isEmpty())

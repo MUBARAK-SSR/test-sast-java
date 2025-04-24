@@ -43,8 +43,10 @@ public class SSOController {
             claimsKey.add("MNIU");
             claimsKey.add("STATE");
             claimsKey.add("VOTING");
+            System.out.println("Tontineeeeeeeeeeeeee");
             Map<String, String> claims = tokenManager.getClaims(claimsKey, memberToken);
             String associationId = claims.get("A-KEY");
+            System.out.println("association "+associationId);
             associationId = associationId.substring(1,associationId.length()-1);
 
             String objectId = claims.get("U-KEY");

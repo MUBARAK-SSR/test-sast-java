@@ -209,7 +209,7 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     }
 
     protected boolean activeSubscriptionConfigExists(Cycles cycle, SubscriptionConfigType subscriptionConfigType) {
-        return subscriptionConfigDao.findByCycleAndTypeAndActiveTrue(cycle, subscriptionConfigType) != null;
+        return subscriptionConfigDao.findByCycleAndSubscriptionConfigTypeAndActiveTrue(cycle, subscriptionConfigType) != null;
     }
     protected SubscriptionConfigs existingSubscriptionConfig(Cycles cycle, Long id) {
         return subscriptionConfigDao.findByCycleAndSubscriptionConfigId(cycle,id);

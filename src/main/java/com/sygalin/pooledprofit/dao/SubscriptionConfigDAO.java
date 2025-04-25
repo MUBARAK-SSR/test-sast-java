@@ -10,6 +10,6 @@ import java.util.List;
 public interface SubscriptionConfigDAO extends JpaRepository<SubscriptionConfigs,Long> {
     List<SubscriptionConfigs> findByCycleAndActiveFalse(Cycles cycle);
     SubscriptionConfigs findByCycleAndActiveTrue(Cycles cycle);
-    List<SubscriptionConfigs> findByCycleAndTypeAndActiveTrue(Cycles cycle, SubscriptionConfigType subscriptionConfigType);
+    List<SubscriptionConfigs> findByCycleAndSubscriptionConfigTypeAndActiveTrue(Cycles cycle, SubscriptionConfigType subscriptionConfigType);
     SubscriptionConfigs findByCycleAndSubscriptionConfigId(Cycles cycle, Long id);
 }

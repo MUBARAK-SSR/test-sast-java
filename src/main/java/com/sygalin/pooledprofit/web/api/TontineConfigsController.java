@@ -510,7 +510,7 @@ public class TontineConfigsController {
             BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
             Cycles cycle = tontineService.getCycleById(tontine, cycleId);
-            SanctionConfigs data = sanctionConfigService.getEnabled(cycle);
+            List<SanctionConfigs> data = sanctionConfigService.getEnabled(cycle);
 
             String message;
             int status;
@@ -525,7 +525,9 @@ public class TontineConfigsController {
             ResponseMessage<SanctionConfigResponseDTO> responseMessage = new ResponseMessage<>();
             responseMessage.setStatus(status);
             responseMessage.setMessage(message);
-            responseMessage.getData().add(Mapstruct.mapToSanctionConfigResponseDTO(data));
+            data.forEach(d->{
+                responseMessage.getData().add(Mapstruct.mapToSanctionConfigResponseDTO(d));
+            });
             return responseMessage;
         } catch (Exception e) {
             e.printStackTrace();

@@ -108,7 +108,7 @@ public class Mapstruct {
         auctionConfigResponseDTO.setInitialPrice(auctionConfig.getInitialPrice());
         auctionConfigResponseDTO.setEndoserRequired(auctionConfig.isEndoserRequired());
         auctionConfigResponseDTO.setCanPresidentEndose(auctionConfig.isCanPresidentEndose());
-        auctionConfigResponseDTO.setCycle(mapToCycleDTO(auctionConfig.getCycle()));
+        //auctionConfigResponseDTO.setCycle(mapToCycleDTO(auctionConfig.getCycle()));
 
         return auctionConfigResponseDTO;
     }
@@ -143,7 +143,7 @@ public class Mapstruct {
         contributionConfigResponseDTO.setAmountPerShare(contributionConfig.getAmountPerShare());
         contributionConfigResponseDTO.setMaxPartNumber(contributionConfig.getMaxPartNumber());
         contributionConfigResponseDTO.setMinValuePerFraction(contributionConfig.getMinValuePerFraction());
-        contributionConfigResponseDTO.setCycle(mapToCycleDTO(contributionConfig.getCycle()));
+       // contributionConfigResponseDTO.setCycle(mapToCycleDTO(contributionConfig.getCycle()));
 
         return contributionConfigResponseDTO;
     }
@@ -238,7 +238,7 @@ public class Mapstruct {
         loanConfigResponseDTO.setLoanConfigId(loanConfig.getLoanConfigId());
         loanConfigResponseDTO.setDuration(loanConfig.getDuration());
         loanConfigResponseDTO.setInterestRate(loanConfig.getInterestRate());
-        loanConfigResponseDTO.setCycle(mapToCycleDTO(loanConfig.getCycle()));
+       // loanConfigResponseDTO.setCycle(mapToCycleDTO(loanConfig.getCycle()));
 
         return loanConfigResponseDTO;
     }
@@ -307,7 +307,7 @@ public class Mapstruct {
         sanctionConfigResponseDTO.setPercentageLevy(sanctionConfig.getPercentageLevy());
         sanctionConfigResponseDTO.setSanctionConfigType(sanctionConfig.getSanctionConfigType());
         sanctionConfigResponseDTO.setValue(sanctionConfig.getValue());
-        sanctionConfigResponseDTO.setCycle(mapToCycleDTO(sanctionConfig.getCycle()));
+        //sanctionConfigResponseDTO.setCycle(mapToCycleDTO(sanctionConfig.getCycle()));
 
         return sanctionConfigResponseDTO;
     }
@@ -346,7 +346,7 @@ public class Mapstruct {
         subscriptionConfigReposneDTO.setAcceptationNote(subscriptionConfig.getAcceptationNote());
         subscriptionConfigReposneDTO.setSubscriptionConfigType(subscriptionConfig.getSubscriptionConfigType());
         subscriptionConfigReposneDTO.setSubscriptionDeadline(subscriptionConfig.getSubscriptionDeadline());
-        subscriptionConfigReposneDTO.setCycle(mapToCycleDTO(subscriptionConfig.getCycle()));
+        //subscriptionConfigReposneDTO.setCycle(mapToCycleDTO(subscriptionConfig.getCycle()));
 
         return subscriptionConfigReposneDTO;
     }
@@ -377,8 +377,7 @@ public class Mapstruct {
         SubscriptionCriteriaConfigResponseDTO subscriptionCriteriaConfigResponseDTO = new SubscriptionCriteriaConfigResponseDTO();
         subscriptionCriteriaConfigResponseDTO.setSubscriptionCriteriaId(subscriptionCriteriaConfig.getSubscriptionCriteriaId());
         subscriptionCriteriaConfigResponseDTO.setLabel(subscriptionCriteriaConfig.getLabel());
-        subscriptionCriteriaConfigResponseDTO.setSubscriptionConfig(subscriptionCriteriaConfig.getSubscriptionConfig());
-
+       // subscriptionCriteriaConfigResponseDTO.setSubscriptionConfig(subscriptionCriteriaConfig.getSubscriptionConfig());
         return subscriptionCriteriaConfigResponseDTO;
     }
     public static List<SubscriptionCriteriaConfigResponseDTO> mapToSubscriptionCriteriaResponseDTOList(List<SubscriptionCriteriaConfigs> subscriptionCriteriaConfigList) {
@@ -413,7 +412,7 @@ public class Mapstruct {
         subscriptionFormConfigResponseDTO.setField(subscriptionFormConfig.getField());
         subscriptionFormConfigResponseDTO.setRequired(subscriptionFormConfig.isRequired());
         subscriptionFormConfigResponseDTO.setWeight(subscriptionFormConfig.getWeight());
-        subscriptionFormConfigResponseDTO.setSubscriptionCriteria(subscriptionFormConfig.getSubscriptionCriteria());
+        //subscriptionFormConfigResponseDTO.setSubscriptionCriteria(subscriptionFormConfig.getSubscriptionCriteria());
 
         return subscriptionFormConfigResponseDTO;
     }

@@ -41,7 +41,7 @@ public class TontineConfigsController {
             BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
             Cycles cycle = tontineService.getCycleById(tontine, cycleId);
-            AuctionConfigs data = auctionConfigService.getEnabled(cycle);
+            List<AuctionConfigs> data = auctionConfigService.getEnabled(cycle);
 
             String message;
             int status;
@@ -56,7 +56,10 @@ public class TontineConfigsController {
             ResponseMessage<AuctionConfigResponseDTO> responseMessage = new ResponseMessage<>();
             responseMessage.setStatus(status);
             responseMessage.setMessage(message);
-            responseMessage.getData().add(Mapstruct.mapToAuctionConfigResponseDTO(data));
+            assert data != null;
+            data.forEach(d->{
+                responseMessage.getData().add(Mapstruct.mapToAuctionConfigResponseDTO(d));
+            });
             return responseMessage;
         } catch (Exception e) {
             e.printStackTrace();

@@ -13,6 +13,7 @@ public interface SubscriptionConfigService {
     List<SubscriptionConfigs> getAllSubscriptionConfigDisabled(Cycles cycle);
     SubscriptionConfigs getSubscriptionConfigEnabled(Cycles cycle);
     SubscriptionConfigs getSubscriptionConfigById(Long id);
+    SubscriptionConfigs getSubscriptionConfigByCycleAndId(Cycles cycle, Long id);
     SubscriptionConfigs saveSubscriptionConfig(SubscriptionConfigs subscriptionConfigs) throws AppException;
     SubscriptionConfigs updateSubscriptionConfig(Long id, SubscriptionConfigs subscriptionConfigs) throws AppException;
     SubscriptionConfigs deleteSubscriptionConfig(Cycles cycle, Long id) throws AppException;
@@ -20,16 +21,19 @@ public interface SubscriptionConfigService {
     //SubscriptionCriteria
     List<SubscriptionCriteriaConfigs> getAllSubscriptionCriteriaDisabled();
     List<SubscriptionCriteriaConfigs> getSubscriptionCriteriaEnabled();
+    List<SubscriptionCriteriaConfigs> getSubscriptionCriteriaEnabled(Cycles cycle);
     SubscriptionCriteriaConfigs getSubscriptionCriteriaById(Long id);
+    SubscriptionCriteriaConfigs getSubscriptionCriteriaByCycleAndId(Cycles cycle, Long id);
     SubscriptionCriteriaConfigs getSubscriptionCriteriaByIdAndSubscription(Long id,SubscriptionConfigs subscriptionConfig);
     SubscriptionCriteriaConfigs saveSubscriptionCriteria(SubscriptionCriteriaConfigs subscriptionCriteria) throws AppException;
     SubscriptionCriteriaConfigs updateSubscriptionCriteria(Long id, SubscriptionCriteriaConfigs subscriptionCriteriaConfigs) throws AppException;
     SubscriptionCriteriaConfigs deleteSubscriptionCriteria(Long id) throws AppException;
-
+    SubscriptionCriteriaConfigs deleteSubscriptionCriteria(Cycles cycle, Long id) throws AppException;
     //Form
     List<SubscriptionFormConfigs> getAllSubscriptionFormCriteriaDisabled();
     List<SubscriptionFormConfigs> getSubscriptionFormCriteriaEnabled();
     SubscriptionFormConfigs saveSubscriptionFormCriteria(SubscriptionFormConfigs subscriptionFormConfigs) throws AppException;
     SubscriptionFormConfigs updateSubscriptionFormCriteria(Long id, SubscriptionFormConfigs subscriptionFormConfigs) throws AppException;
     SubscriptionFormConfigs deleteSubscriptionFormCriteria(Long id) throws AppException;
+    SubscriptionFormConfigs deleteSubscriptionFormCriteria(Cycles cycle, Long id) throws AppException;
 }

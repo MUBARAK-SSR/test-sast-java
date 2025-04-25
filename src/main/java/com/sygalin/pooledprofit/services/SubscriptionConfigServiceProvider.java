@@ -36,7 +36,15 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     public SubscriptionConfigs getSubscriptionConfigById(Long id) {
         return subscriptionConfigDao.findById(id).orElseThrow();
     }
-
+    @Override
+    public SubscriptionConfigs getSubscriptionConfigByCycleAndId(Cycles cycle, Long id) {
+        SubscriptionConfigs subscriptionConfig = subscriptionConfigDao.findByCycleAndSubscriptionConfigIdAndActiveTrue(cycle,id);
+        if (subscriptionConfig!=null) {
+            return subscriptionConfig;
+        }else{
+            throw new IllegalStateException("Subscription configuration not found.");
+        }
+    }
 
     @Override
     public SubscriptionConfigs saveSubscriptionConfig(SubscriptionConfigs subscriptionConfig) throws AppException{
@@ -97,10 +105,26 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     public List<SubscriptionCriteriaConfigs> getSubscriptionCriteriaEnabled() {
         return subscriptionCriteriaDao.findByActiveTrue();
     }
-
+    @Override
+    public List<SubscriptionCriteriaConfigs> getSubscriptionCriteriaEnabled(Cycles cycle) {
+        if (subscriptionConfigExists(cycle)) {
+            return subscriptionCriteriaDao.findByActiveTrue();
+        }else{
+            throw new IllegalStateException("Subscription configuration not found.");
+        }
+    }
     @Override
     public SubscriptionCriteriaConfigs getSubscriptionCriteriaById(Long id) {
         return subscriptionCriteriaDao.findById(id).orElseThrow();
+    }
+    @Override
+    public SubscriptionCriteriaConfigs getSubscriptionCriteriaByCycleAndId(Cycles cycle, Long id) {
+        SubscriptionCriteriaConfigs subscriptionCriteriaConfig = existingCriteriaConfig(cycle, id);
+        if (subscriptionCriteriaConfig!=null) {
+            return subscriptionCriteriaConfig;
+        }else{
+            throw new IllegalStateException("Subscription criteria configuration not found.");
+        }
     }
 
     @Override
@@ -142,6 +166,21 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
         try {
             SubscriptionCriteriaConfigs config = existingCriteriaConfig(id);
             if (config != null) {
+                config.setActive(false);
+                config.setDeleteAt(LocalDateTime.now());
+                return subscriptionCriteriaDao.save(config);
+            } else {
+                throw new IllegalStateException("Subscription criteria configuration not found.");
+            }
+        } catch (Exception e) {
+            throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
+        }
+    }
+    @Override
+    public SubscriptionCriteriaConfigs deleteSubscriptionCriteria(Cycles cycle, Long id) throws AppException{
+        try {
+            SubscriptionCriteriaConfigs config = existingCriteriaConfig(cycle, id);
+            if (config != null && subscriptionConfigExists(cycle)) {
                 config.setActive(false);
                 config.setDeleteAt(LocalDateTime.now());
                 return subscriptionCriteriaDao.save(config);
@@ -207,6 +246,21 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
+    @Override
+    public SubscriptionFormConfigs deleteSubscriptionFormCriteria(Cycles cycle, Long id) throws AppException{
+        try {
+            SubscriptionFormConfigs config= existingFormConfig(cycle, id);
+            if (config!=null && subscriptionCriteriaConfigExists(cycle)) {
+                config.setActive(false);
+                config.setDeleteAt(LocalDateTime.now());
+                return subscriptionFormCriteriaDao.save(config);
+            } else {
+                throw new IllegalStateException("Subscription form configuration not found.");
+            }
+        } catch (Exception e) {
+            throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
+        }
+    }
 
     protected boolean activeSubscriptionConfigExists(Cycles cycle, SubscriptionConfigType subscriptionConfigType) {
         return subscriptionConfigDao.findByCycleAndSubscriptionConfigTypeAndActiveTrue(cycle, subscriptionConfigType) != null;
@@ -217,8 +271,20 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     protected SubscriptionFormConfigs existingFormConfig(Long id){
         return subscriptionFormCriteriaDao.findById(id).orElseThrow();
     }
+    protected SubscriptionFormConfigs existingFormConfig(Cycles cycle, Long id){
+        return subscriptionFormCriteriaDao.findSubscriptionFormByCycleAndId(cycle, id);
+    }
+    protected boolean subscriptionCriteriaConfigExists(Cycles cycle){
+        return subscriptionFormCriteriaDao.subscriptionCriteriaConfigExistsByCycle(cycle);
+    }
+    protected boolean subscriptionConfigExists(Cycles cycle){
+        return subscriptionCriteriaDao.subscriptionConfigExistsByCycle(cycle);
+    }
     protected SubscriptionCriteriaConfigs existingCriteriaConfig(Long id) {
         return subscriptionCriteriaDao.findById(id).orElseThrow();
+    }
+    protected SubscriptionCriteriaConfigs existingCriteriaConfig(Cycles cycle, Long id) {
+        return subscriptionCriteriaDao.findSubscriptionCriteriaByCycleAndId(cycle, id);
     }
     protected SubscriptionConfigs getSubscriptionEnabled(Cycles cycle) {
         return subscriptionConfigDao.findByCycleAndActiveTrue(cycle);

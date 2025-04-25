@@ -91,10 +91,10 @@ public class TontineConfigsController {
             auctionConfig = auctionConfigService.save(auctionConfig);
 
             if (auctionConfig == null) {
-                message = "Registration failed.";
+                message = "Registration of auction configuration failed.";
                 status = HttpStatus.BAD_REQUEST.value();
             }else{
-                message = "Registration successfully completed.";
+                message = "Registration of auction configuration successfully completed.";
                 status = HttpStatus.CREATED.value();
             }
 
@@ -811,12 +811,17 @@ public class TontineConfigsController {
     public ResponseMessage<SubscriptionCriteriaConfigResponseDTO> getSubscriptionCriteria(@PathVariable Long cycleId,HttpServletRequest request) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
+            String identification = (String) request.getAttribute("identification");
             if(request.getAttribute("belong")==null || tontineId ==  null || tontineId.isEmpty())
                 throw new AppException("We can't find a subscription configuration where this subscription criteria belongs.", HttpStatus.BAD_REQUEST.value());
 
             String message;
             int status;
-            List<SubscriptionCriteriaConfigs> datas = subscriptionConfigService.getSubscriptionCriteriaEnabled();
+            BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
+            Tontines tontine = tontineService.getById(tontineId, identification, belong);
+            Cycles cycle = tontineService.getCycleById(tontine, cycleId);
+
+            List<SubscriptionCriteriaConfigs> datas = subscriptionConfigService.getSubscriptionCriteriaEnabled(cycle);
             if (datas.isEmpty()) {
                 message = "Subscription criteria configuration not found";
                 status = HttpStatus.NOT_FOUND.value();
@@ -854,8 +859,8 @@ public class TontineConfigsController {
             SubscriptionCriteriaConfigs subscription = Mapstruct.mapToSubscriptionCriteria(subscriptionCriteria);
             BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            tontineService.getCycleById(tontine, cycleId);
-            SubscriptionConfigs subscriptionConfig = subscriptionConfigService.getSubscriptionConfigById(subscriptionCriteria.getSubscriptionConfigId());
+            Cycles cycle = tontineService.getCycleById(tontine, cycleId);
+            SubscriptionConfigs subscriptionConfig = subscriptionConfigService.getSubscriptionConfigByCycleAndId(cycle, subscriptionCriteria.getSubscriptionConfigId());
             subscription.setSubscriptionConfig(subscriptionConfig);
             subscription = subscriptionConfigService.saveSubscriptionCriteria(subscription);
 
@@ -897,8 +902,8 @@ public class TontineConfigsController {
             SubscriptionCriteriaConfigs subscription = Mapstruct.mapToSubscriptionCriteria(subscriptionCriteria);
             BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            tontineService.getCycleById(tontine, cycleId);
-            SubscriptionConfigs  subscriptionConfig = subscriptionConfigService.getSubscriptionConfigById(subscriptionCriteria.getSubscriptionConfigId());
+            Cycles cycle = tontineService.getCycleById(tontine, cycleId);
+            SubscriptionConfigs  subscriptionConfig = subscriptionConfigService.getSubscriptionConfigByCycleAndId(cycle, subscriptionCriteria.getSubscriptionConfigId());
             subscription.setSubscriptionConfig(subscriptionConfig);
             subscription = subscriptionConfigService.updateSubscriptionCriteria(id,subscription);
 
@@ -930,11 +935,10 @@ public class TontineConfigsController {
             if(request.getAttribute("belong")==null || tontineId == null || tontineId.isEmpty())
                 throw new AppException("This subscription criteria can't be deleted because the specified tontine is not found.",HttpStatus.BAD_REQUEST.value());
 
-            SubscriptionCriteriaConfigs subscriptionCriteriaConfig = subscriptionConfigService.getSubscriptionCriteriaById(id);
             BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            tontineService.getCycleById(tontine, cycleId);
-            SubscriptionCriteriaConfigs data = subscriptionConfigService.deleteSubscriptionCriteria(id);
+            Cycles cycle = tontineService.getCycleById(tontine, cycleId);
+            SubscriptionCriteriaConfigs data = subscriptionConfigService.deleteSubscriptionCriteria(cycle, id);
 
             String message;
             int status;
@@ -959,41 +963,7 @@ public class TontineConfigsController {
     }
 
     // Form configurations
-   /* @GetMapping("/cycles/{cycleId}/subscription-form-configs")
-    public ResponseMessage<SubscriptionFormConfigResponseDTO> getSubscriptionForm(@PathVariable Long cycleId,HttpServletRequest request) throws  AppException{
-        try {
-            String tontineId = (String) request.getAttribute("tontineId");
-            String identification = (String) request.getAttribute("identification");
-            if(request.getAttribute("belong")==null || tontineId == null || tontineId.isEmpty())
-                throw new AppException("We can't find a tontine where this subscription form belongs.",HttpStatus.BAD_REQUEST.value());
-
-            String message;
-            int status;
-            BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
-            Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            SubscriptionCriteriaConfigs subscriptionCriteriaConfig = subscriptionConfigService.getSubscriptionCriteriaById(subscriptionCriteriaConfigId);
-            tontineService.getCycleById(tontine, subscriptionCriteriaConfig.getSubscriptionConfig().getCycle().getCycleId());
-            List<SubscriptionFormConfigs> data = subscriptionConfigService.getSubscriptionFormCriteriaEnabled(subscriptionCriteriaConfig);
-            if (data.isEmpty()) {
-                message = "Subscription form configuration not found";
-                status = HttpStatus.NOT_FOUND.value();
-            }else{
-                message = "List of subscription forms configuration";
-                status = HttpStatus.OK.value();
-            }
-
-            ResponseMessage<SubscriptionFormConfigResponseDTO> responseMessage = new ResponseMessage<>();
-            responseMessage.setStatus(status);
-            responseMessage.setMessage(message);
-            responseMessage.getData().addAll(Mapstruct.mapToSubscriptionFormCriteriaDTOList(data));
-            return responseMessage;
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new AppException(e.getLocalizedMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
-        }
-    }*/
-
-    @PostMapping("/cycles/{cycleId}/subscription-form-configs")
+     @PostMapping("/cycles/{cycleId}/subscription-form-configs")
     public ResponseMessage<?> saveSubscriptionForm(HttpServletRequest request,@PathVariable Long cycleId, @RequestBody SubscriptionFormConfigRequestDTO form) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
@@ -1009,17 +979,13 @@ public class TontineConfigsController {
 
             String message;
             int status;
-            SubscriptionFormConfigs subscriptionFormConfigs = Mapstruct.mapToSubscriptionFormCriteria(form);
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
-            Cycles activeCycle = tontineService.getCycleById(tontine,cycleId);
-            if (activeCycle==null)
-                throw new AppException("We have not found an active cycle for this tontine.",HttpStatus.INTERNAL_SERVER_ERROR.value());
-            System.out.println("form "+form.getField());
-            SubscriptionConfigs subscriptionConfigEnabled = subscriptionConfigService.getSubscriptionConfigEnabled(activeCycle);
-            System.out.println("sub "+subscriptionConfigEnabled.getSubscriptionConfigId());
-            SubscriptionCriteriaConfigs subscriptionCriteria = subscriptionConfigService.getSubscriptionCriteriaByIdAndSubscription(form.getSubscriptionCriteriaId(),subscriptionConfigEnabled);
+            Cycles cycle = tontineService.getCycleById(tontine, cycleId);
+            SubscriptionCriteriaConfigs subscriptionCriteria = subscriptionConfigService.getSubscriptionCriteriaByCycleAndId(cycle, form.getSubscriptionCriteriaId());
+            SubscriptionFormConfigs subscriptionFormConfigs = Mapstruct.mapToSubscriptionFormCriteria(form);
             subscriptionFormConfigs.setSubscriptionCriteria(subscriptionCriteria);
             subscriptionFormConfigs = subscriptionConfigService.saveSubscriptionFormCriteria(subscriptionFormConfigs);
+
             if (subscriptionFormConfigs == null) {
                 message = "Registration of subscription form configuration failed.";
                 status = HttpStatus.BAD_REQUEST.value();
@@ -1044,6 +1010,7 @@ public class TontineConfigsController {
     public ResponseMessage<?> updateSubscriptionForm(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id, @RequestBody SubscriptionFormConfigRequestDTO form) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
+            String identification = (String) request.getAttribute("identification");
             if(request.getAttribute("belong")==null || tontineId == null || tontineId.isEmpty())
                 throw new AppException("This subscription form can't be updated because the specified tontine is not found.", HttpStatus.BAD_REQUEST.value());
 
@@ -1054,16 +1021,20 @@ public class TontineConfigsController {
 
             String message;
             int status;
+            BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
+            Tontines tontine = tontineService.getById(tontineId, identification, belong);
+            Cycles cycle = tontineService.getCycleById(tontine, cycleId);
+
+            SubscriptionCriteriaConfigs subscriptionCriteria = subscriptionConfigService.getSubscriptionCriteriaByCycleAndId(cycle, form.getSubscriptionCriteriaId());
             SubscriptionFormConfigs subscriptionFormConfigs = Mapstruct.mapToSubscriptionFormCriteria(form);
-            SubscriptionCriteriaConfigs subscriptionCriteria = subscriptionConfigService.getSubscriptionCriteriaById(form.getSubscriptionCriteriaId());
             subscriptionFormConfigs.setSubscriptionCriteria(subscriptionCriteria);
             subscriptionFormConfigs = subscriptionConfigService.updateSubscriptionFormCriteria(id, subscriptionFormConfigs);
 
             if (subscriptionFormConfigs == null) {
-                message = "Registration failed.";
+                message = "Registration of subscription form configuration failed.";
                 status = HttpStatus.BAD_REQUEST.value();
             }else{
-                message = "Registration successfully completed.";
+                message = "Registration of subscription form configuration successfully completed.";
                 status = HttpStatus.OK.value();
             }
 
@@ -1083,17 +1054,21 @@ public class TontineConfigsController {
     public ResponseMessage<?> deleteSubscriptionForm(HttpServletRequest request,@PathVariable Long cycleId, @PathVariable Long id) throws AppException {
         try {
             String tontineId = (String) request.getAttribute("tontineId");
+            String identification = (String) request.getAttribute("identification");
             if(request.getAttribute("belong")==null || tontineId == null || tontineId.isEmpty())
                 throw new AppException("This subscription form can't be deleted because the specified tontine is not found.", HttpStatus.BAD_REQUEST.value());
 
             String message;
             int status;
-            SubscriptionFormConfigs subscriptionFormConfig = subscriptionConfigService.deleteSubscriptionFormCriteria(id);
+            BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
+            Tontines tontine = tontineService.getById(tontineId, identification, belong);
+            Cycles cycle = tontineService.getCycleById(tontine, cycleId);
+            SubscriptionFormConfigs subscriptionFormConfig = subscriptionConfigService.deleteSubscriptionFormCriteria(cycle, id);
             if (subscriptionFormConfig == null) {
-                message = "The deletion failed.";
+                message = "The deletion of subscription form configuration failed.";
                 status = HttpStatus.BAD_REQUEST.value();
             }else{
-                message = "The deletion is successful.";
+                message = "The deletion of subscription form configuration is successful.";
                 status = HttpStatus.OK.value();
             }
 
@@ -1240,10 +1215,10 @@ public class TontineConfigsController {
                     financialBankAccountConfig = financialAccountConfigService.saveFinancialBankAccount(financialBankAccountConfig);
 
                     if (financialBankAccountConfig == null) {
-                        message = "Registration failed.";
+                        message = "Registration of bank account failed.";
                         status = HttpStatus.BAD_REQUEST.value();
                     }else{
-                        message = "Registration successfully completed.";
+                        message = "Registration of bank account successfully completed.";
                         status = HttpStatus.CREATED.value();
                     }
 
@@ -1259,10 +1234,10 @@ public class TontineConfigsController {
                     financialMobileAccountConfig = financialAccountConfigService.saveFinancialMobileAccount(financialMobileAccountConfig);
 
                     if (financialMobileAccountConfig == null) {
-                        message = "Registration failed.";
+                        message = "Registration of mobile account failed.";
                         status = HttpStatus.BAD_REQUEST.value();
                     }else{
-                        message = "Registration successfully completed.";
+                        message = "Registration of mobile account successfully completed.";
                         status = HttpStatus.CREATED.value();
                     }
 
@@ -1294,6 +1269,8 @@ public class TontineConfigsController {
             if (errors.hasErrors())
                 return Mapstruct.errorsHandle(errors);
 
+            String message;
+            int status;
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
             ResponseMessage<FinancialAccountConfigResponseDTO> responseMessage = new ResponseMessage<>();
             switch (financialAccount.getFinancialAccountType()) {
@@ -1302,13 +1279,11 @@ public class TontineConfigsController {
                     financialBankAccountConfig.setTontine(tontine);
                     financialBankAccountConfig = financialAccountConfigService.updateFinancialBankAccount(id,financialBankAccountConfig);
 
-                    String message;
-                    int status;
                     if (financialBankAccountConfig == null) {
-                        message = "The update failed.";
+                        message = "The update of bank account failed.";
                         status = HttpStatus.BAD_REQUEST.value();
                     }else{
-                        message = "The update is successful.";
+                        message = "The update of bank account is successful.";
                         status = HttpStatus.OK.value();
                     }
 
@@ -1322,9 +1297,18 @@ public class TontineConfigsController {
                     financialMobileAccountConfig.setTontine(tontine);
                     financialMobileAccountConfig = financialAccountConfigService.updateFinancialMobileAccount(id,financialMobileAccountConfig);
 
-                    responseMessage.setStatus(HttpStatus.OK.value());
-                    responseMessage.setCode(HttpStatus.OK.value());
-                    responseMessage.setMessage("The update is successful.");
+
+                    if (financialMobileAccountConfig == null) {
+                        message = "The update of mobile account failed.";
+                        status = HttpStatus.BAD_REQUEST.value();
+                    }else{
+                        message = "The update of mobile account is successful.";
+                        status = HttpStatus.OK.value();
+                    }
+
+                    responseMessage.setStatus(status);
+                    responseMessage.setCode(status);
+                    responseMessage.setMessage(message);
                     responseMessage.getData().add(Mapstruct.mapToFinancialMobileAccountConfigResponseDTO(financialMobileAccountConfig));
                     break;
             }
@@ -1353,10 +1337,10 @@ public class TontineConfigsController {
                 case MOBILE :
                     FinancialAccountConfigMobileAccounts deleteMobile = financialAccountConfigService.deleteFinancialMobileAccount(tontine,id);
                     if (deleteMobile == null) {
-                        message = "No element found";
+                        message = "No mobile account found.";
                         status = HttpStatus.NOT_FOUND.value();
                     } else {
-                        message = "The deletion is successful.";
+                        message = "The deletion of mobile account is successful.";
                         status = HttpStatus.OK.value();
                     }
 
@@ -1368,10 +1352,10 @@ public class TontineConfigsController {
                 case BANK:
                     FinancialAccountConfigBankAccounts deleteBank = financialAccountConfigService.deleteFinancialBankAccount(tontine,id);
                     if (deleteBank == null) {
-                        message = "No element found";
+                        message = "No bank account found.";
                         status = HttpStatus.NOT_FOUND.value();
                     } else {
-                        message = "The deletion is successful.";
+                        message = "The deletion of bank account is successful.";
                         status = HttpStatus.OK.value();
                     }
 
@@ -1455,10 +1439,10 @@ public class TontineConfigsController {
             String message;
             int status;
             if (operators == null) {
-                message = "Registration failed.";
+                message = "Registration of operation failed.";
                 status = HttpStatus.BAD_REQUEST.value();
             }else{
-                message = "Registration successfully completed.";
+                message = "Registration of operation successfully completed.";
                 status = HttpStatus.CREATED.value();
             }
 

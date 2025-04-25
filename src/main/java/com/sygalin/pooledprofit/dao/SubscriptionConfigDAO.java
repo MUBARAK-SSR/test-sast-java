@@ -12,4 +12,5 @@ public interface SubscriptionConfigDAO extends JpaRepository<SubscriptionConfigs
     SubscriptionConfigs findByCycleAndActiveTrue(Cycles cycle);
     List<SubscriptionConfigs> findByCycleAndSubscriptionConfigTypeAndActiveTrue(Cycles cycle, SubscriptionConfigType subscriptionConfigType);
     SubscriptionConfigs findByCycleAndSubscriptionConfigId(Cycles cycle, Long id);
+    SubscriptionConfigs findByCycleAndSubscriptionConfigIdAndActiveTrue(Cycles cycle, Long id);
 }

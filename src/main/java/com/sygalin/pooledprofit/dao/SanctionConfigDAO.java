@@ -10,7 +10,7 @@ import java.util.List;
 public interface SanctionConfigDAO extends JpaRepository<SanctionConfigs, Long> {
     SanctionConfigs findByCycleAndSanctionConfigId(Cycles cycles, Long id);
     List<SanctionConfigs> findByCycleAndActiveTrue(Cycles cycle);
-    List<SanctionConfigs> findByCycleAndTypeAndActiveTrue(Cycles cycle, SanctionConfigType sanctionConfigType);
+    List<SanctionConfigs> findByCycleAndSanctionConfigTypeAndActiveTrue(Cycles cycle, SanctionConfigType sanctionConfigType);
     List<SanctionConfigs> findByCycleAndActiveFalse(Cycles cycle);
 }
 

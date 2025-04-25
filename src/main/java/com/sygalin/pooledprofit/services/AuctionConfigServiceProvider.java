@@ -81,7 +81,7 @@ public class AuctionConfigServiceProvider implements AuctionConfigService{
         }
     }
     protected boolean activeAuctionConfigExists(Cycles cycle, AuctionConfigType auctionConfigType) {
-        return auctionConfigDao.findByCycleAndTypeAndActiveTrue(cycle, auctionConfigType) != null;
+        return auctionConfigDao.findByCycleAndAuctionConfigTypeAndActiveTrue(cycle, auctionConfigType) != null;
     }
     protected AuctionConfigs existingAuctionConfig(Cycles cycle, Long id){
         return auctionConfigDao.findByCycleAndAuctionConfigId(cycle,id);

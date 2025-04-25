@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface AuctionConfigDAO extends JpaRepository<AuctionConfigs, Long> {
-    List<AuctionConfigs> findByCycleAndTypeAndActiveTrue(Cycles cycle, AuctionConfigType auctionConfigType);
+    List<AuctionConfigs> findByCycleAndAuctionConfigTypeAndActiveTrue(Cycles cycle, AuctionConfigType auctionConfigType);
     List<AuctionConfigs> findByCycleAndActiveTrue(Cycles cycle);
     AuctionConfigs findByCycleAndAuctionConfigId(Cycles cycle, Long id);
     List<AuctionConfigs> findByCycleAndActiveFalse(Cycles cycle);

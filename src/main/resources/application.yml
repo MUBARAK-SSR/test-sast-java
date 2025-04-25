@@ -5,7 +5,7 @@ spring:
 application:
   name: ASSOCIATION-POOLEDPROFIT
   database: postgreSQL
-  ASSOEASE-KEYS: ASSOEASE_KEYS
+  ASSOEASE-KEYS: ${ASSOEASE-KEY}
   environment: DEV_PROD
 server:
   port: 1010

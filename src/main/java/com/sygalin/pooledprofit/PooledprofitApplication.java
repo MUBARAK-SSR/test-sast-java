@@ -23,8 +23,6 @@ public class PooledprofitApplication {
 	private String secretName;
 	public static void main(String[] args) {
 		TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
-		String assoEaseKeySecretManager = System.getenv("ASSOEASE-KEY");
-		System.out.println("assoEaseKeySecretManager "+assoEaseKeySecretManager);
 		SpringApplication.run(PooledprofitApplication.class, args);
 	}
 
@@ -40,6 +38,7 @@ public class PooledprofitApplication {
 	}
 	@Bean
 	public TokenManager tokenManagerAndHttpClientConfiguration(){
+		System.out.println("assoEaseKeySecretManager "+secretName);
 		SecretsManagerClient secretsManagerClient = SecretsManagerClient.create();
 		GetSecretValueResponse getSecretValueResponse= secretsManagerClient.getSecretValue(
 				GetSecretValueRequest.builder().secretId(secretName).build());

@@ -32,6 +32,7 @@ public class AuctionConfigServiceProvider implements AuctionConfigService{
     public AuctionConfigs save(AuctionConfigs auctionConfigs) throws AppException {
         try {
             Cycles cycle = auctionConfigs.getCycle();
+            System.out.println("Auction type "+auctionConfigs.getAuctionConfigType());
             if (activeAuctionConfigExists(cycle, auctionConfigs.getAuctionConfigType())) {
                 throw new IllegalStateException("The "+ auctionConfigs.getAuctionConfigType().toString() +" auction configuration already exists.");
             }
@@ -81,7 +82,7 @@ public class AuctionConfigServiceProvider implements AuctionConfigService{
         }
     }
     protected boolean activeAuctionConfigExists(Cycles cycle, AuctionConfigType auctionConfigType) {
-        return auctionConfigDao.findByCycleAndAuctionConfigTypeAndActiveTrue(cycle, auctionConfigType) != null;
+        return !auctionConfigDao.findByCycleAndAuctionConfigTypeAndActiveTrue(cycle, auctionConfigType).isEmpty();
     }
     protected AuctionConfigs existingAuctionConfig(Cycles cycle, Long id){
         return auctionConfigDao.findByCycleAndAuctionConfigId(cycle,id);

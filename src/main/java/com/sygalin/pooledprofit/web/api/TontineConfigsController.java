@@ -40,7 +40,9 @@ public class TontineConfigsController {
 
             BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
+            System.out.println("belong "+belong.name()+" tontine"+tontine.getTitle());
             Cycles cycle = tontineService.getCycleById(tontine, cycleId);
+            System.out.println("Cycle "+cycle.getCycleId());
             List<AuctionConfigs> data = auctionConfigService.getEnabled(cycle);
 
             String message;

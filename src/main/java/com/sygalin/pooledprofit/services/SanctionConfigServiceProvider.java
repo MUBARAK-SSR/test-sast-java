@@ -79,7 +79,7 @@ public class SanctionConfigServiceProvider implements SanctionConfigService{
         }
     }
     protected boolean activeSanctionConfigExists(Cycles cycle, SanctionConfigType sanctionConfigType) {
-        return sanctionConfigDao.findByCycleAndSanctionConfigTypeAndActiveTrue(cycle, sanctionConfigType) != null;
+        return !sanctionConfigDao.findByCycleAndSanctionConfigTypeAndActiveTrue(cycle, sanctionConfigType).isEmpty();
     }
     protected SanctionConfigs existingSanctionConfig(Cycles cycle, Long id){
         return sanctionConfigDao.findByCycleAndSanctionConfigId(cycle,id);

@@ -822,7 +822,6 @@ public class TontineConfigsController {
             BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
             Cycles cycle = tontineService.getCycleById(tontine, cycleId);
-
             List<SubscriptionCriteriaConfigs> datas = subscriptionConfigService.getSubscriptionCriteriaEnabled(cycle);
             if (datas.isEmpty()) {
                 message = "Subscription criteria configuration not found";

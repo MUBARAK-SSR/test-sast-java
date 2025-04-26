@@ -278,7 +278,7 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
         return subscriptionFormCriteriaDao.subscriptionCriteriaConfigExistsByCycle(cycle);
     }
     protected boolean subscriptionConfigExists(Cycles cycle){
-        return subscriptionCriteriaDao.subscriptionConfigExistsByCycle(cycle);
+        return !subscriptionCriteriaDao.subscriptionConfigExistsByCycle(cycle).isEmpty();
     }
     protected SubscriptionCriteriaConfigs existingCriteriaConfig(Long id) {
         return subscriptionCriteriaDao.findById(id).orElseThrow();

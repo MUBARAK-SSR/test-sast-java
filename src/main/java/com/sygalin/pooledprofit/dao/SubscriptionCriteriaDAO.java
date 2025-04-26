@@ -16,7 +16,7 @@ public interface SubscriptionCriteriaDAO extends JpaRepository<SubscriptionCrite
     Optional<SubscriptionCriteriaConfigs> findBySubscriptionCriteriaIdAndSubscriptionConfigAndActive(Long id, SubscriptionConfigs subscriptionConfig,boolean isActive);
     @Query("SELECT sc FROM SubscriptionCriteriaConfigs sc " +
             "INNER JOIN SubscriptionConfigs s ON sc.subscriptionConfig.subscriptionConfigId = s.subscriptionConfigId WHERE s.cycle = :cycle")
-    boolean subscriptionConfigExistsByCycle(@Param("cycle") Cycles cycle);
+    List<SubscriptionCriteriaConfigs> subscriptionConfigExistsByCycle(@Param("cycle") Cycles cycle);
     @Query("SELECT sc FROM SubscriptionCriteriaConfigs sc " +
             "INNER JOIN SubscriptionConfigs s ON sc.subscriptionConfig.subscriptionConfigId = s.subscriptionConfigId " +
             "WHERE s.cycle = :cycle AND sc.subscriptionCriteriaId = :id")

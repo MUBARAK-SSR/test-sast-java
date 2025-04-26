@@ -23,7 +23,7 @@ public class LoanConfigServiceProvider implements LoanConfigService{
     }
 
     @Override
-    public LoanConfigs getEnabled(Cycles cycle) {
+    public  List<LoanConfigs> getEnabled(Cycles cycle) {
         return loanConfigDao.findByCycleAndActiveTrue(cycle);
     }
 
@@ -31,9 +31,9 @@ public class LoanConfigServiceProvider implements LoanConfigService{
     public LoanConfigs save(LoanConfigs loanConfigs) throws AppException {
         try {
             Cycles cycle = loanConfigs.getCycle();
-            if (loanConfigs.isActive() && activeLoanConfigExists(cycle)) {
+            /*if (loanConfigs.isActive() && activeLoanConfigExists(cycle)) {
                 throw new IllegalStateException("Loan configuration already exist.");
-            }
+            }*/
             loanConfigs.setCreateAt(LocalDateTime.now());
             return loanConfigDao.save(loanConfigs);
         } catch (Exception e) {

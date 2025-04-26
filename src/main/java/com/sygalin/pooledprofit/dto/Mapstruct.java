@@ -377,7 +377,7 @@ public class Mapstruct {
         SubscriptionCriteriaConfigResponseDTO subscriptionCriteriaConfigResponseDTO = new SubscriptionCriteriaConfigResponseDTO();
         subscriptionCriteriaConfigResponseDTO.setSubscriptionCriteriaId(subscriptionCriteriaConfig.getSubscriptionCriteriaId());
         subscriptionCriteriaConfigResponseDTO.setLabel(subscriptionCriteriaConfig.getLabel());
-       // subscriptionCriteriaConfigResponseDTO.setSubscriptionConfig(subscriptionCriteriaConfig.getSubscriptionConfig());
+       // subscriptionCriteriaConfigResponseDTO.setSub"scriptionConfig(subscriptionCriteriaConfig.getSubscriptionConfig());
         return subscriptionCriteriaConfigResponseDTO;
     }
     public static List<SubscriptionCriteriaConfigResponseDTO> mapToSubscriptionCriteriaResponseDTOList(List<SubscriptionCriteriaConfigs> subscriptionCriteriaConfigList) {

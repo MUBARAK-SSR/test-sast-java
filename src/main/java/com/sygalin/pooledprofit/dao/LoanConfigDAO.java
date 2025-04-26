@@ -8,6 +8,6 @@ import java.util.List;
 
 public interface LoanConfigDAO extends JpaRepository<LoanConfigs, Long> {
     List<LoanConfigs> findByCycleAndActiveFalse(Cycles cycle);
-    LoanConfigs findByCycleAndActiveTrue(Cycles cycle);
+    List<LoanConfigs> findByCycleAndActiveTrue(Cycles cycle);
     LoanConfigs findByCycleAndLoanConfigId(Cycles cycle, Long id);
 }

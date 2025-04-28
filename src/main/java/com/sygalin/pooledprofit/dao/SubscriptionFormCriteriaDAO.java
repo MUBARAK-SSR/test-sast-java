@@ -22,5 +22,5 @@ public interface SubscriptionFormCriteriaDAO extends JpaRepository<SubscriptionF
             "INNER JOIN SubscriptionCriteriaConfigs sc ON sf.subscriptionCriteria.subscriptionCriteriaId = sc.subscriptionCriteriaId " +
             "INNER JOIN SubscriptionConfigs s ON sc.subscriptionConfig.subscriptionConfigId = s.subscriptionConfigId " +
             "WHERE s.cycle = :cycle AND sf.formId = :id")
-    SubscriptionFormConfigs findSubscriptionFormByCycleAndId(@Param("cycle") Cycles cycle, @Param("id") Long id);
+    SubscriptionFormConfigs findSubscriptionFormByCycleAndFormId(@Param("cycle") Cycles cycle, @Param("id") Long id);
 }

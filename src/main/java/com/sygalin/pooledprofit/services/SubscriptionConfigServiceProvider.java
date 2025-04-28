@@ -260,7 +260,8 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     public SubscriptionFormConfigs deleteSubscriptionFormCriteria(Cycles cycle, Long id) throws AppException{
         try {
             SubscriptionFormConfigs config= existingFormConfig(cycle, id);
-            if (config!=null && subscriptionCriteriaConfigExists(cycle)) {
+            //&& subscriptionCriteriaConfigExists(cycle)
+            if (config!=null) {
                 config.setActive(false);
                 config.setDeleteAt(LocalDateTime.now());
                 return subscriptionFormCriteriaDao.save(config);
@@ -282,7 +283,7 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
         return subscriptionFormCriteriaDao.findById(id).orElseThrow();
     }
     protected SubscriptionFormConfigs existingFormConfig(Cycles cycle, Long id){
-        return subscriptionFormCriteriaDao.findSubscriptionFormByCycleAndId(cycle, id);
+        return subscriptionFormCriteriaDao.findSubscriptionFormByCycleAndFormId(cycle, id);
     }
     protected boolean subscriptionCriteriaConfigExists(Cycles cycle){
         return subscriptionFormCriteriaDao.subscriptionCriteriaConfigExistsByCycle(cycle);

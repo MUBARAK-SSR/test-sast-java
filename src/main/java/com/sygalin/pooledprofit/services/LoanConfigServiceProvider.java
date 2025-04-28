@@ -4,30 +4,33 @@ import com.sygalin.pooledprofit.configurations.AppException;
 import com.sygalin.pooledprofit.dao.LoanConfigDAO;
 import com.sygalin.pooledprofit.entities.Cycles;
 import com.sygalin.pooledprofit.entities.LoanConfigs;
-import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 @AllArgsConstructor
-@Transactional
 public class LoanConfigServiceProvider implements LoanConfigService{
     private LoanConfigDAO loanConfigDao;
 
     @Override
+    @Transactional(readOnly = true)
     public List<LoanConfigs> getAllDisabled(Cycles cycle) {
         return getLoanDisabled(cycle);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public  List<LoanConfigs> getEnabled(Cycles cycle) {
         return loanConfigDao.findByCycleAndActiveTrue(cycle);
     }
 
     @Override
+    @Transactional
     public LoanConfigs save(LoanConfigs loanConfigs) throws AppException {
         try {
             Cycles cycle = loanConfigs.getCycle();
@@ -43,6 +46,7 @@ public class LoanConfigServiceProvider implements LoanConfigService{
     }
 
     @Override
+    @Transactional
     public LoanConfigs update(Long id, LoanConfigs loanConfigs) throws AppException {
         try {
             LoanConfigs existingConfig = existingLoanConfig(loanConfigs.getCycle(),id);
@@ -63,6 +67,7 @@ public class LoanConfigServiceProvider implements LoanConfigService{
     }
 
     @Override
+    @Transactional
     public LoanConfigs delete(Cycles cycle, Long id) throws AppException {
         try {
             LoanConfigs config= existingLoanConfig(cycle,id);
@@ -77,13 +82,15 @@ public class LoanConfigServiceProvider implements LoanConfigService{
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
-
+    @Transactional(readOnly = true)
     protected boolean activeLoanConfigExists(Cycles cycle) {
         return loanConfigDao.findByCycleAndActiveTrue(cycle) != null;
     }
+    @Transactional(readOnly = true)
     protected LoanConfigs existingLoanConfig(Cycles cycle, Long id){
         return loanConfigDao.findByCycleAndLoanConfigId(cycle,id);
     }
+    @Transactional(readOnly = true)
     protected List<LoanConfigs> getLoanDisabled(Cycles cycle){
         return loanConfigDao.findByCycleAndActiveFalse(cycle);
     }

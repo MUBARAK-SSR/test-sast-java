@@ -4,30 +4,33 @@ import com.sygalin.pooledprofit.configurations.AppException;
 import com.sygalin.pooledprofit.dao.ContributionConfigDAO;
 import com.sygalin.pooledprofit.entities.ContributionConfigs;
 import com.sygalin.pooledprofit.entities.Cycles;
-import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 @AllArgsConstructor
-@Transactional
 public class ContributionConfigServiceProvider implements ContributionConfigService{
     private ContributionConfigDAO contributionConfigDao;
 
     @Override
+    @Transactional(readOnly = true)
     public List<ContributionConfigs> getAllDisabled(Cycles cycle) {
         return contributionConfigDao.findByCycleAndActiveFalse(cycle);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public ContributionConfigs getEnabled(Cycles cycle) {
         return contributionConfigDao.findByCycleAndActiveTrue(cycle);
     }
 
     @Override
+    @Transactional
     public ContributionConfigs save(ContributionConfigs contributionConfigs)  throws AppException {
         try {
             Cycles cycle = contributionConfigs.getCycle();
@@ -44,6 +47,7 @@ public class ContributionConfigServiceProvider implements ContributionConfigServ
 
 
     @Override
+    @Transactional
     public ContributionConfigs delete(Cycles cycle, Long id) throws AppException {
         try {
             ContributionConfigs config = existingContributionConfig(cycle, id);
@@ -60,6 +64,7 @@ public class ContributionConfigServiceProvider implements ContributionConfigServ
     }
 
     @Override
+    @Transactional
     public ContributionConfigs update(Long id, ContributionConfigs contributionConfigs) throws AppException {
         try {
             ContributionConfigs existingConfig = existingContributionConfig(contributionConfigs.getCycle(), id);
@@ -78,9 +83,11 @@ public class ContributionConfigServiceProvider implements ContributionConfigServ
             throw new AppException(e.getLocalizedMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
         }
     }
+    @Transactional(readOnly = true)
     protected boolean activeContributionConfigExists(Cycles cycle) {
         return contributionConfigDao.findByCycleAndActiveTrue(cycle) != null;
     }
+    @Transactional(readOnly = true)
     protected ContributionConfigs existingContributionConfig(Cycles cycle, Long id){
         return contributionConfigDao.findByCycleAndContributionConfigId(cycle,id);
     }

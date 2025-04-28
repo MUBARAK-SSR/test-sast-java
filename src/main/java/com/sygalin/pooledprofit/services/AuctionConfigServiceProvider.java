@@ -5,30 +5,33 @@ import com.sygalin.pooledprofit.configurations.AuctionConfigType;
 import com.sygalin.pooledprofit.dao.AuctionConfigDAO;
 import com.sygalin.pooledprofit.entities.AuctionConfigs;
 import com.sygalin.pooledprofit.entities.Cycles;
-import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 @AllArgsConstructor
-@Transactional
 public class AuctionConfigServiceProvider implements AuctionConfigService{
     private AuctionConfigDAO auctionConfigDao;
 
     @Override
+    @Transactional(readOnly = true)
     public List<AuctionConfigs> getAllDisabled(Cycles cycle) {
        return getAuctionConfigDisabled(cycle);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<AuctionConfigs> getEnabled(Cycles cycle) {
         return getAuctionConfigEnabled(cycle);
     }
 
     @Override
+    @Transactional
     public AuctionConfigs save(AuctionConfigs auctionConfigs) throws AppException {
         try {
             Cycles cycle = auctionConfigs.getCycle();

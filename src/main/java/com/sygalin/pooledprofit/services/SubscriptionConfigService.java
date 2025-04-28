@@ -1,6 +1,7 @@
 package com.sygalin.pooledprofit.services;
 
 import com.sygalin.pooledprofit.configurations.AppException;
+import com.sygalin.pooledprofit.dto.SubscriptionCriteriaConfigResponseDTO;
 import com.sygalin.pooledprofit.entities.Cycles;
 import com.sygalin.pooledprofit.entities.SubscriptionFormConfigs;
 import com.sygalin.pooledprofit.entities.SubscriptionConfigs;
@@ -19,9 +20,12 @@ public interface SubscriptionConfigService {
     SubscriptionConfigs deleteSubscriptionConfig(Cycles cycle, Long id) throws AppException;
 
     //SubscriptionCriteria
-    List<SubscriptionCriteriaConfigs> getAllSubscriptionCriteriaDisabled();
+   // List<SubscriptionCriteriaConfigResponseDTO> getAllSubscriptionCriteriaDisabled();
+
+    List<SubscriptionCriteriaConfigResponseDTO> getAllSubscriptionCriteriaDisabled(Cycles cycle);
+
     List<SubscriptionCriteriaConfigs> getSubscriptionCriteriaEnabled();
-    List<SubscriptionCriteriaConfigs> getSubscriptionCriteriaEnabled(Cycles cycle);
+    List<SubscriptionCriteriaConfigResponseDTO> getSubscriptionCriteriaEnabled(Cycles cycle);
     SubscriptionCriteriaConfigs getSubscriptionCriteriaById(Long id);
     SubscriptionCriteriaConfigs getSubscriptionCriteriaByCycleAndId(Cycles cycle, Long id);
     SubscriptionCriteriaConfigs getSubscriptionCriteriaByIdAndSubscription(Long id,SubscriptionConfigs subscriptionConfig);

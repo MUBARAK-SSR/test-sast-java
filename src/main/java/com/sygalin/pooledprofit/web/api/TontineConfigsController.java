@@ -822,7 +822,7 @@ public class TontineConfigsController {
             BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
             Cycles cycle = tontineService.getCycleById(tontine, cycleId);
-            List<SubscriptionCriteriaConfigs> datas = subscriptionConfigService.getSubscriptionCriteriaEnabled(cycle);
+            List<SubscriptionCriteriaConfigResponseDTO> datas = subscriptionConfigService.getSubscriptionCriteriaEnabled(cycle);
             if (datas.isEmpty()) {
                 message = "Subscription criteria configuration not found";
                 status = HttpStatus.NOT_FOUND.value();
@@ -834,7 +834,7 @@ public class TontineConfigsController {
             ResponseMessage<SubscriptionCriteriaConfigResponseDTO> responseMessage = new ResponseMessage<>();
             responseMessage.setStatus(status);
             responseMessage.setMessage(message);
-            responseMessage.getData().addAll(Mapstruct.mapToSubscriptionCriteriaResponseDTOList(datas));
+            responseMessage.getData().addAll(datas);
             return responseMessage;
         } catch (Exception e) {
             e.printStackTrace();

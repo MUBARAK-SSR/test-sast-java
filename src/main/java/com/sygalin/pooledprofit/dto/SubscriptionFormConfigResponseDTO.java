@@ -6,12 +6,14 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
+@Builder
 public class SubscriptionFormConfigResponseDTO {
     private Long formId;
     private String field;
@@ -20,5 +22,5 @@ public class SubscriptionFormConfigResponseDTO {
     private int weight;
     private boolean Required = false;
     private  String joinedFile;
-    private SubscriptionCriteriaConfigs subscriptionCriteria;
+    private Long subscriptionCriteriaConfigId;
 }

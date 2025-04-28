@@ -5,6 +5,8 @@ import com.sygalin.pooledprofit.configurations.SubscriptionConfigType;
 import com.sygalin.pooledprofit.dao.SubscriptionFormCriteriaDAO;
 import com.sygalin.pooledprofit.dao.SubscriptionConfigDAO;
 import com.sygalin.pooledprofit.dao.SubscriptionCriteriaDAO;
+import com.sygalin.pooledprofit.dto.SubscriptionCriteriaConfigResponseDTO;
+import com.sygalin.pooledprofit.dto.SubscriptionFormConfigResponseDTO;
 import com.sygalin.pooledprofit.entities.*;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -13,6 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
@@ -97,8 +101,13 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     }
 
     @Override
-    public List<SubscriptionCriteriaConfigs> getAllSubscriptionCriteriaDisabled() {
-        return getSubscriptionCriteriaDisabled();
+    public List<SubscriptionCriteriaConfigResponseDTO> getAllSubscriptionCriteriaDisabled(Cycles cycle) {
+        List<Object[]> results = subscriptionCriteriaDao.findAllSubscriptionCriteriaWithCycles(cycle, false);
+        if (!results.isEmpty()) {
+            return findSubscriptionCriteriaWithCycleMapper(results);
+        }else{
+            throw new IllegalStateException("Subscription configuration not found.");
+        }
     }
 
     @Override
@@ -106,9 +115,10 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
         return subscriptionCriteriaDao.findByActiveTrue();
     }
     @Override
-    public List<SubscriptionCriteriaConfigs> getSubscriptionCriteriaEnabled(Cycles cycle) {
-        if (subscriptionConfigExists(cycle)) {
-            return subscriptionCriteriaDao.findByActiveTrue();
+    public List<SubscriptionCriteriaConfigResponseDTO> getSubscriptionCriteriaEnabled(Cycles cycle) {
+        List<Object[]> results = subscriptionCriteriaDao.findAllSubscriptionCriteriaWithCycles(cycle, true);
+        if (!results.isEmpty()) {
+            return findSubscriptionCriteriaWithCycleMapper(results);
         }else{
             throw new IllegalStateException("Subscription configuration not found.");
         }
@@ -294,5 +304,40 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     }
     protected List<SubscriptionCriteriaConfigs> getSubscriptionCriteriaDisabled() {
         return subscriptionCriteriaDao.findByActiveFalse();
+    }
+    protected List<SubscriptionCriteriaConfigResponseDTO> findSubscriptionCriteriaWithCycleMapper(List<Object[]> subscriptionCriteria) {
+        Map<SubscriptionCriteriaConfigs, List<SubscriptionFormConfigs>> subscriptionCriteriaMap =
+                subscriptionCriteria.stream()
+                        .collect(Collectors.groupingBy(
+                                result -> (SubscriptionCriteriaConfigs) result[0],
+                                Collectors.mapping(
+                                        result -> (SubscriptionFormConfigs) result[1],
+                                        Collectors.filtering(c -> c != null, Collectors.toList())
+                                )
+                        ));
+
+        return subscriptionCriteriaMap.entrySet().stream()
+                .map(entry -> {
+                    SubscriptionCriteriaConfigs subscriptionCriteriaConfig = entry.getKey();
+                    List<SubscriptionFormConfigs> subscriptionFormConfig = entry.getValue();
+                    SubscriptionCriteriaConfigResponseDTO subscriptionCriteriaConfigResponseDTO = new SubscriptionCriteriaConfigResponseDTO();
+                    subscriptionCriteriaConfigResponseDTO.setSubscriptionConfigId(subscriptionCriteriaConfig.getSubscriptionCriteriaId());
+                    subscriptionCriteriaConfigResponseDTO.setLabel(subscriptionCriteriaConfig.getLabel());
+                    subscriptionCriteriaConfigResponseDTO.setSubscriptionConfigId(subscriptionCriteriaConfig.getSubscriptionConfig().getSubscriptionConfigId());
+                    List<SubscriptionFormConfigResponseDTO> subscriptionCriteriaConfigResponse = subscriptionFormConfig.stream()
+                            .map(c -> SubscriptionFormConfigResponseDTO.builder()
+                                    .formId(c.getFormId())
+                                    .subscriptionFormType(c.getSubscriptionFormType())
+                                    .field(c.getField())
+                                    .weight(c.getWeight())
+                                    .Required(c.isRequired())
+                                    .joinedFile(c.getJoinedFile())
+                                    .build())
+                            .collect(Collectors.toList());
+                    subscriptionCriteriaConfigResponseDTO.setSubscriptionFormConfig(subscriptionCriteriaConfigResponse);
+
+                    return subscriptionCriteriaConfigResponseDTO;
+                })
+                .collect(Collectors.toList());
     }
 }

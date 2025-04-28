@@ -1064,6 +1064,7 @@ public class TontineConfigsController {
             BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
             Tontines tontine = tontineService.getById(tontineId, identification, belong);
             Cycles cycle = tontineService.getCycleById(tontine, cycleId);
+            System.out.println("INNN delete");
             SubscriptionFormConfigs subscriptionFormConfig = subscriptionConfigService.deleteSubscriptionFormCriteria(cycle, id);
             if (subscriptionFormConfig == null) {
                 message = "The deletion of subscription form configuration failed.";

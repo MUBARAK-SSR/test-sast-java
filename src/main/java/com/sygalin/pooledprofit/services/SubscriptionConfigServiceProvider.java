@@ -281,8 +281,10 @@ public class SubscriptionConfigServiceProvider implements SubscriptionConfigServ
     @Transactional
     public SubscriptionFormConfigs deleteSubscriptionFormCriteria(Cycles cycle, Long id) throws AppException{
         try {
+            System.out.println("cycle "+cycle.getCycleId()+" id "+id);
             SubscriptionFormConfigs config= existingFormConfig(cycle, id);
             //&& subscriptionCriteriaConfigExists(cycle)
+            System.out.println("Pass to verification");
             if (config!=null) {
                 config.setActive(false);
                 config.setDeleteAt(LocalDateTime.now());

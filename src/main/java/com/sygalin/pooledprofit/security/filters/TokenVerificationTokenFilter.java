@@ -85,6 +85,7 @@ public class TokenVerificationTokenFilter extends OncePerRequestFilter {
                         tontineClaimsKey.add("SNIU");
                         tontineClaimsKey.add("TE");
                         tontineClaimsKey.add("BELONG");
+                        tontineClaimsKey.add("MNIU");
                         Map<String, String> getClaimsTontine = tokenManager.getClaims(tontineClaimsKey, tontineSecret);
                         String subscriberNiu = getClaimsTontine.get("SNIU");
                         subscriberNiu = subscriberNiu.substring(1,subscriberNiu.length()-1);
@@ -94,11 +95,15 @@ public class TokenVerificationTokenFilter extends OncePerRequestFilter {
 
                         String belong = getClaimsTontine.get("BELONG");
                         belong = belong.substring(1,belong.length()-1);
+
+                        String memberNiuTE = getClaimsTontine.get("MNIU");
+                        memberNiuTE = memberNiuTE.substring(1,memberNiuTE.length()-1);
                         if (subscriberNiu!=null && tontineId!=null && belong!=null){
                             System.out.println("Info "+tontineId+" "+belong+" "+subscriberNiu);
                             request.setAttribute("tontineId", tontineId);
                             request.setAttribute("belong", belong);
                             request.setAttribute("subscriber", subscriberNiu);
+                            request.setAttribute("memberNiu",memberNiuTE);
                             authorities.add(new SimpleGrantedAuthority("POOL_USER"));
                             authorities.add(new SimpleGrantedAuthority("POOL_USER_OFFICE_WRITER"));
                         }

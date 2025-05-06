@@ -68,6 +68,7 @@ public class SSOController {
             claimsToGenerated.put("SNIU", subscriber.getSubscriberNiu());
             claimsToGenerated.put("TE",tontine.getTontineId());
             claimsToGenerated.put("BELONG",tontine.getBelongsTo().toString());
+            claimsToGenerated.put("MNIU", subscriber.getMemberNiu());
             String token = tokenManager.generateToken(claimsToGenerated);
             ResponseMessage<MemberTokenResponseDTO> responseMessage = new ResponseMessage<>();
             responseMessage.setStatus(HttpStatus.OK.value());

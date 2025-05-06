@@ -24,4 +24,7 @@ public interface TontineDAO extends JpaRepository<Tontines,String> {
     @Query("SELECT t, c FROM Tontines t LEFT JOIN Cycles c ON c.tontine.tontineId = t.tontineId WHERE t.belongsTo = :belongsTo AND t.identificationBelong = :identificationBelong")
     List<Object[]> selectAllTontineWithCycles(@Param("belongsTo") BelongsTo belongsTo,
                                               @Param("identificationBelong") String identificationBelong);
+    @Query("SELECT t, c FROM Tontines t INNER JOIN Subscribers s ON s.tontine=t AND s.memberNiu= :memberNIU LEFT JOIN Cycles c ON c.tontine.tontineId = t.tontineId WHERE t.belongsTo = :belongsTo AND t.identificationBelong = :identificationBelong")
+    List<Object[]> selectAllMyTontineWithCycles(@Param("belongsTo") BelongsTo belongsTo,
+                                              @Param("identificationBelong") String identificationBelong,@Param("memberNIU") String memberNIU);
 }

@@ -13,6 +13,7 @@ public interface TontineService {
     Tontines getByIdWithoutBelong(String id, String identificationBelong);
     Tontines getByIdAndState(String id, String identificationBelong, BelongsTo belongsTo, TontineState state);
     List<TontineDAOResponseDTO> getAll(String identificationBelong, BelongsTo belongsTo);
+    List<TontineDAOResponseDTO> getMy(String identificationBelong, BelongsTo belongsTo,String memberNIU);
     RequestToJoins inviteToJoin(RequestToJoins request) throws AppException;
     List<RequestToJoinResponseDTO> allInviteAdresseToMe(String nextUser);
     TransactionRequestToJoin validatedOrRejectRequestToJoin(RequestToJoins request, List<String> nextUser, String objectIdWhoValidated, ActionRequest actionRequest);

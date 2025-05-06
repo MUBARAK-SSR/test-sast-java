@@ -51,7 +51,18 @@ public class TontinesController {
         try {
             String identification = (String) request.getAttribute("identification");
             BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
-            List<TontineDAOResponseDTO> all = tontineService.getAll(identification, belong);
+            List<TontineDAOResponseDTO> all = new ArrayList<>();
+            switch (from.toUpperCase()){
+                case "ASSOCIATION":
+                    all =tontineService.getAll(identification, belong) ;
+                break;
+                case "ME":
+                    String memberNiu = (String) request.getAttribute("memberNiu");
+                    if (memberNiu==null || memberNiu.isEmpty())
+                        throw new AppException("We can't identify you.",HttpStatus.BAD_REQUEST.value());
+                    all = tontineService.getMy(identification,belong,memberNiu);
+                break;
+            }
             ResponseMessage<TontineDAOResponseDTO> responseMessage = new ResponseMessage<>();
             responseMessage.setCode(HttpStatus.OK.value());
             responseMessage.setStatus(HttpStatus.OK.value());

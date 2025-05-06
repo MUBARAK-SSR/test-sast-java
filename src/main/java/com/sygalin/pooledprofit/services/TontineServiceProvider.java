@@ -67,6 +67,9 @@ public class TontineServiceProvider implements TontineService{
     @Transactional(readOnly = true)
     public List<TontineDAOResponseDTO> getAll(String identificationBelong, BelongsTo belongsTo) {
         List<Object[]> results = tontineDAO.selectAllTontineWithCycles(belongsTo, identificationBelong);
+        return constructTontineMapper(results);
+    }
+    protected List<TontineDAOResponseDTO> constructTontineMapper(List<Object[]> results){
         Map<Tontines, List<Cycles>> tontineCyclesMap = results.stream()
                 .collect(Collectors.groupingBy(
                         result -> (Tontines) result[0],
@@ -75,37 +78,43 @@ public class TontineServiceProvider implements TontineService{
                                 Collectors.filtering(c -> c != null, Collectors.toList())
                         )
                 ));
-       return tontineCyclesMap.entrySet().stream()
-               .map(entry -> {
-                   Tontines t = entry.getKey();
-                   List<Cycles> cycles = entry.getValue();
-                   TontineDAOResponseDTO tontineDAOResponseDTO = new TontineDAOResponseDTO();
-                   tontineDAOResponseDTO.setTontineId(t.getTontineId());
-                   tontineDAOResponseDTO.setTitle(t.getTitle());
-                   tontineDAOResponseDTO.setDescription(t.getDescription());
-                   tontineDAOResponseDTO.setAmount(t.getAmount());
-                   tontineDAOResponseDTO.setMinNumberOfUnits(t.getMinNumberOfUnits());
-                   tontineDAOResponseDTO.setMaxNumberOfUnits(t.getMaxNumberOfUnits());
-                   tontineDAOResponseDTO.setSubscriberSize(0);
-                   List<CycleDTO> cycleDTOs = cycles.stream()
-                           .map(c -> CycleDTO.builder()
-                                   .cycleId(c.getCycleId())
-                                   .startTime(c.getStartTime())
-                                   .endTime(c.getEndTime())
-                                   .frequencyCycle(c.getFrequencyCycle())
-                                   .frequencyWeek(c.getFrequencyWeek())
-                                   .dayNumber(c.getDayNumber())
-                                   .day(c.getDay())
-                                   .state(c.getState())
-                                   .tontineId(t.getTontineId())
-                                   .build())
-                           .collect(Collectors.toList());
-                   tontineDAOResponseDTO.setCycles(cycleDTOs);
+        return tontineCyclesMap.entrySet().stream()
+                .map(entry -> {
+                    Tontines t = entry.getKey();
+                    List<Cycles> cycles = entry.getValue();
+                    TontineDAOResponseDTO tontineDAOResponseDTO = new TontineDAOResponseDTO();
+                    tontineDAOResponseDTO.setTontineId(t.getTontineId());
+                    tontineDAOResponseDTO.setTitle(t.getTitle());
+                    tontineDAOResponseDTO.setDescription(t.getDescription());
+                    tontineDAOResponseDTO.setAmount(t.getAmount());
+                    tontineDAOResponseDTO.setMinNumberOfUnits(t.getMinNumberOfUnits());
+                    tontineDAOResponseDTO.setMaxNumberOfUnits(t.getMaxNumberOfUnits());
+                    tontineDAOResponseDTO.setSubscriberSize(0);
+                    List<CycleDTO> cycleDTOs = cycles.stream()
+                            .map(c -> CycleDTO.builder()
+                                    .cycleId(c.getCycleId())
+                                    .startTime(c.getStartTime())
+                                    .endTime(c.getEndTime())
+                                    .frequencyCycle(c.getFrequencyCycle())
+                                    .frequencyWeek(c.getFrequencyWeek())
+                                    .dayNumber(c.getDayNumber())
+                                    .day(c.getDay())
+                                    .state(c.getState())
+                                    .tontineId(t.getTontineId())
+                                    .build())
+                            .collect(Collectors.toList());
+                    tontineDAOResponseDTO.setCycles(cycleDTOs);
 
-                   return tontineDAOResponseDTO;
-               })
-               .collect(Collectors.toList());
+                    return tontineDAOResponseDTO;
+                })
+                .collect(Collectors.toList());
     }
+    @Override
+    public List<TontineDAOResponseDTO> getMy(String identificationBelong, BelongsTo belongsTo, String memberNIU) {
+        List<Object[]> results = tontineDAO.selectAllMyTontineWithCycles(belongsTo, identificationBelong,memberNIU);
+        return constructTontineMapper(results);
+    }
+
     @Override
     @Transactional
     public RequestToJoins inviteToJoin(RequestToJoins request) throws AppException {

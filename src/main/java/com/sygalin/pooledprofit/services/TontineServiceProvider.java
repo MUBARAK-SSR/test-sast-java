@@ -160,7 +160,7 @@ public class TontineServiceProvider implements TontineService{
     @Override
     @Transactional(readOnly = true)
     public RequestToJoins getRequestToJoinById(Long id, Participants participant) {
-        return requestToJoinDAO.findByRequestJoinIdAndParticipant(id,participant);
+        return requestToJoinDAO.findByRequestJoinIdAndParticipant(id,participant).orElseThrow();
     }
     @Transactional(readOnly = true)
     protected boolean verifyIfInviteExist(Tontines tontine, Participants participant,boolean isValidated,boolean isClosed){

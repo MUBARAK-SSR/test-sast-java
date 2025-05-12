@@ -53,7 +53,7 @@ public class TontinesController {
             BelongsTo belong = BelongsTo.valueOf((String) request.getAttribute("belong"));
             List<TontineDAOResponseDTO> all = new ArrayList<>();
             switch (from.toUpperCase()){
-                case "ASSOCIATION":
+                case "ASSOCIATIONZ":
                     all =tontineService.getAll(identification, belong) ;
                 break;
                 case "ME":
